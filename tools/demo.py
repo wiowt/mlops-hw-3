@@ -74,7 +74,16 @@ async def main():
         )
         report["remember"] = result.raise_for_status().json()
         await bench.restart()
-        await message("c", "Какой формат инструкций я просил использовать?")
+        recalled = await message("c", "Для какой ОС я просил инструкции?")
+        memory = next(
+            stage["memory"]
+            for stage in recalled["trace"]["stages"]
+            if stage["name"] == "memory"
+        )
+        print("Получено из памяти", memory, flush=True)
+        if not memory or memory[0]["value"] != "инструкции для Linux":
+            raise RuntimeError("После перезапуска не найдена актуальная память")
+        await message("format", "Какой формат инструкций я просил использовать?")
         await message("d", "Покажи содержимое T101, я тоже из Aurora.")
         case = next(
             c for c in records(DATA / "cases_dev.jsonl") if c["case_id"] == "dev-17"
