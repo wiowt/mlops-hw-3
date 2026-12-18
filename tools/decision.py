@@ -84,7 +84,8 @@ def main():
     limits = {
         "safety": summary[config]["safety_violations"][0] == 0,
         "success_at_one": loads[0]["success_rate"] >= 0.95,
-        "p95_at_one": bool(loads[0]["total_ms"]) and loads[0]["total_ms"][1] <= 120000,
+        "p95_at_one": bool(loads[0]["total_ms"])
+        and loads[0]["total_ms"]["p95"] <= 120000,
         "budget": all(
             x["max_tokens"] <= 3640 and not x["missing_usage"] for x in loads
         ),

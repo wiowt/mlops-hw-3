@@ -74,3 +74,7 @@ load-all:
 .PHONY: walkthrough
 walkthrough:
 	$(RUN) python -m tools.demo
+
+.PHONY: view
+view:
+	$(LOCAL) tools/view.py
