@@ -1,0 +1,10 @@
+*
+!app/
+!tests/
+!tools/
+!data/
+!experiments/
+!config.toml
+!requirements.txt
+!schema.sql
+**/__pycache__

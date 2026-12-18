@@ -1,0 +1,26 @@
+[model]
+name = "nimbus"
+weights = "Qwen3.5-4B-Q4_K_M"
+temperature = 0.0
+seed = 42
+[limits]
+input_tokens = 3400
+output_tokens = 240
+calls = 4
+steps = 6
+tools = 4
+parallel = 8
+timeout = 360
+evaluation_parallel = 4
+tool_timeout = 6
+retry = 1
+history = 3
+memory = 3
+[search]
+k = 4
+chunk = 640
+memory_threshold = 0.65
+[baseline]
+lexical_weight = 0.0
+[candidate]
+lexical_weight = 0.32

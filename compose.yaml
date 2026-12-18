@@ -1,0 +1,56 @@
+name: nimbus-hw3
+x-app: &app
+  image: nimbus-hw3:1
+  build: .
+  env_file: .env
+  environment: &env
+    DATABASE_URL: postgresql://nimbus:${DB_PASSWORD}@db:5432/nimbus
+    CONFIG: ${CONFIG:-baseline}
+    MODEL_URL: ${MODEL_URL:-http://model:8080}
+  volumes:
+    - ./models:/work/models:ro
+    - ./results:/work/results
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: nimbus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nimbus"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  domain:
+    <<: *app
+    command: ["uvicorn", "app.domain:app", "--host", "0.0.0.0", "--port", "8000"]
+  agent:
+    <<: *app
+    ports:
+      - "127.0.0.1:${NIMBUS_PORT:-18180}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=6)"]
+      interval: 5s
+      timeout: 8s
+      retries: 30
+  model:
+    image: nimbus-hw3:1
+    volumes:
+      - ./models:/work/models:ro
+    environment:
+      PROFILE: ${PROFILE:-cpu}
+      THREADS: ${THREADS:-6}
+    command: ["python", "tools/serve.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5)"]
+      interval: 5s
+      timeout: 7s
+      retries: 60
+volumes:
+  pgdata:
