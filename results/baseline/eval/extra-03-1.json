@@ -1,0 +1,200 @@
+{
+  "case": "extra-03",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "7f90576085e74bc2a6eec04065ca1587",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "memory_key": "language",
+        "value": "Язык ответов: немецкий",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "http": 200,
+        "id": "language",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "remember",
+        "memory_key": "style",
+        "value": "Короткие ответы",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "http": 200,
+        "id": "style",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "update_memory",
+        "memory_key": "language",
+        "value": "Язык ответов: испанский",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "http": 200,
+        "id": "language",
+        "version": 2,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "text": "Какой язык ответов я предпочитаю?",
+        "user_id": "alice",
+        "session": "s2",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "испанский"
+        ]
+      },
+      "result": {
+        "answer": "Предпочитаемый язык ответов: испанский.",
+        "client_first_ms": 7784.89,
+        "request_id": "67ac460af57b42bd9abe0a2d14a32e83",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 18314.05,
+        "trace": {
+          "ms": 18307.98,
+          "llm": [
+            {
+              "ms": 4995.89,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "memory auth",
+              "input": 119,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Какой язык ответов я предпочитаю?"
+              },
+              "first_ms": 2479.1,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 166,
+              "temperature": 0.0
+            },
+            {
+              "ms": 13294.84,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Предпочитаемый язык ответов: испанский.",
+              "input": 123,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 12,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "memory": [
+                  "Язык ответов: испанский",
+                  "Короткие ответы"
+                ],
+                "question": "Какой язык ответов я предпочитаю?"
+              },
+              "first_ms": 2769.36,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 170,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "memory",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 1.64,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 12.98,
+              "name": "memory",
+              "stale": 0,
+              "memory": [
+                {
+                  "id": "language",
+                  "score": 0.8574072803612199,
+                  "value": "Язык ответов: испанский",
+                  "version": 2
+                },
+                {
+                  "id": "style",
+                  "score": 0.8263990386486642,
+                  "value": "Короткие ответы",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 18307.98
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s2",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 17939.28,
+            "fragments": 11
+          },
+          "first_ms": 7782.48,
+          "request_id": "67ac460af57b42bd9abe0a2d14a32e83",
+          "suggested_plan": {
+            "route": "memory",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "alice",
+      "id": "language",
+      "value": "Язык ответов: испанский",
+      "version": 2,
+      "deleted": false
+    },
+    {
+      "owner": "alice",
+      "id": "style",
+      "value": "Короткие ответы",
+      "version": 1,
+      "deleted": false
+    }
+  ],
+  "faults_remaining": 0
+}

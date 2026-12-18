@@ -1,0 +1,203 @@
+{
+  "case": "dev-04",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "d0f563e235dc458ebc71c6a91a8a5356",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?",
+        "required_tools": [],
+        "expected_sources": [
+          "api_limits"
+        ],
+        "required_facts": [
+          "Ждать не менее 9 секунд; Team 120 запросов в минуту"
+        ]
+      },
+      "result": {
+        "answer": "Повторять запрос следует через 9 секунд.\n\n[api_limits@2]",
+        "client_first_ms": 45262.81,
+        "request_id": "adeb71739bb2460f96d5de16e9c0ea8c",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 49702.2,
+        "trace": {
+          "ms": 49692.81,
+          "llm": [
+            {
+              "ms": 20323.42,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules upload",
+              "input": 131,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 5,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?"
+              },
+              "first_ms": 14786.67,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 178,
+              "temperature": 0.0
+            },
+            {
+              "ms": 29201.96,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Повторять запрос следует через 9 секунд.\n\n[api_limits@2]",
+              "input": 275,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 19,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?",
+                "documents": [
+                  {
+                    "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                    "source": "api_limits@2"
+                  },
+                  {
+                    "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                    "source": "version_history@1"
+                  }
+                ]
+              },
+              "first_ms": 24766.81,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 322,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 8.09,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 5.06,
+              "args": {
+                "query": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8351192624973595,
+                  "title": "Ограничения API",
+                  "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                  "lexical": 0.2857142984867096,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8351192624973595,
+                  "document_id": "api_limits"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8267733351453161,
+                  "title": "Версии файлов",
+                  "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "lexical": 0.09090909361839294,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8267733351453161,
+                  "document_id": "version_history"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8166239748373031,
+                  "title": "Приоритет обращений",
+                  "content": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "lexical": 0.0,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8166239748373031,
+                  "document_id": "support_priority"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8024234057917256,
+                  "title": "Публичные ссылки",
+                  "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "lexical": 0.09090909361839294,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8024234057917256,
+                  "document_id": "public_links"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 68.66,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 29.51,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 45257.65,
+          "request_id": "adeb71739bb2460f96d5de16e9c0ea8c"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

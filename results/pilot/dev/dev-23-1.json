@@ -1,0 +1,199 @@
+{
+  "case": "dev-23",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "3c3cad459949434ba162d9b9ee61d002",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "В какой стране расположен каждый физический диск NimbusDesk?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Ответ по предоставленным данным отсутствует.",
+        "client_first_ms": 11130.78,
+        "request_id": "301cdecac2bc41ff914cd76580c4831b",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 19547.05,
+        "trace": {
+          "ms": 19534.4,
+          "llm": [
+            {
+              "ms": 4889.91,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules search",
+              "input": 123,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "В какой стране расположен каждый физический диск NimbusDesk?"
+              },
+              "first_ms": 1869.15,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 170,
+              "temperature": 0.0
+            },
+            {
+              "ms": 14621.71,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Ответ по предоставленным данным отсутствует.",
+              "input": 247,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 8,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "В какой стране расположен каждый физический диск NimbusDesk?",
+                "documents": [
+                  {
+                    "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                    "source": "deleted_retention@2"
+                  },
+                  {
+                    "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+                    "source": "linux_client@1"
+                  }
+                ]
+              },
+              "first_ms": 6216.22,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 294,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "search"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 3.73,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 2.32,
+              "args": {
+                "query": "В какой стране расположен каждый физический диск NimbusDesk?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8176593075787623,
+                  "title": "Восстановление удалённых файлов",
+                  "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "lexical": 0.09090909361839294,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8176593075787623,
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8150643706321774,
+                  "title": "Работа в Linux",
+                  "content": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+                  "lexical": 0.09090909361839294,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8150643706321774,
+                  "document_id": "linux_client"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7750210493828117,
+                  "title": "Экспорт данных",
+                  "content": "Администратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+                  "lexical": 0.0,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.7750210493828117,
+                  "document_id": "export_data"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7676554045266395,
+                  "title": "Квота организации",
+                  "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "lexical": 0.0,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.7676554045266395,
+                  "document_id": "storage_quota"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.52,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 13.91,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 11128.9,
+          "request_id": "301cdecac2bc41ff914cd76580c4831b"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

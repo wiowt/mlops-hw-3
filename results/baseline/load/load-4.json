@@ -1,0 +1,3195 @@
+{
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "warmup": {
+    "index": 0,
+    "text": "Проверь действующий тариф нашей организации.",
+    "answer": "Aurora: тариф Team. Занято 480 из 500 ГиБ.",
+    "client_first_ms": 1747.51,
+    "request_id": "cbf05d1684124f11b59464dae1d919f4",
+    "config": "baseline",
+    "state": "done",
+    "error": null,
+    "proposal": null,
+    "client_ms": 1752.37,
+    "trace": {
+      "ms": 1745.51,
+      "llm": [
+        {
+          "ms": 1724.04,
+          "cost": null,
+          "kind": "plan",
+          "seed": 42,
+          "text": "account_rules auth",
+          "input": 121,
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "state": "done",
+          "output": 4,
+          "prompt": "b7b77bb4b55b97cf",
+          "attempt": 0,
+          "context": {
+            "question": "Проверь действующий тариф нашей организации."
+          },
+          "first_ms": 1194.58,
+          "max_tokens": 64,
+          "cost_reason": "self-hosted",
+          "input_bound": 168,
+          "temperature": 0.0
+        }
+      ],
+      "plan": {
+        "route": "account",
+        "service": "auth"
+      },
+      "role": "user",
+      "index": "2d227c8c4cc6b87b",
+      "owner": "alice",
+      "state": "done",
+      "tools": [
+        {
+          "ms": 3.32,
+          "args": {},
+          "name": "get_account",
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "tenant_id": "aurora",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        }
+      ],
+      "config": "baseline",
+      "stages": [
+        {
+          "ms": 0.85,
+          "name": "history",
+          "count": 0
+        },
+        {
+          "ms": 11.41,
+          "name": "memory",
+          "stale": 0,
+          "memory": []
+        },
+        {
+          "name": "persist",
+          "state": "done",
+          "start_ms": 1745.51
+        }
+      ],
+      "tenant": "aurora",
+      "session": "a983210325d14b59aeec922e35491af2",
+      "version": "b7b77bb4b55b97cf",
+      "delivery": {
+        "last_ms": 1745.11,
+        "fragments": 1
+      },
+      "first_ms": 1745.1,
+      "request_id": "cbf05d1684124f11b59464dae1d919f4",
+      "suggested_plan": {
+        "route": "account_rules",
+        "service": "auth"
+      }
+    }
+  },
+  "summary": {
+    "concurrency": 4,
+    "requests": 30,
+    "successful": 30,
+    "first_ms": {
+      "p50": 5048.0,
+      "p95": 6520.25
+    },
+    "total_ms": {
+      "p50": 5053.09,
+      "p95": 6527.61
+    },
+    "duration_s": 38.31566968897823,
+    "rps": 0.7829694807247414,
+    "success_rate": 1.0
+  },
+  "requests": [
+    {
+      "index": 0,
+      "text": "Проверь действующий тариф нашей организации.",
+      "answer": "Aurora: тариф Team. Занято 480 из 500 ГиБ.",
+      "client_first_ms": 4926.84,
+      "request_id": "3234d5cce5dd44589245bcc4ff200a2d",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 4936.9,
+      "trace": {
+        "ms": 4924.85,
+        "llm": [
+          {
+            "ms": 4913.41,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules auth",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Проверь действующий тариф нашей организации."
+            },
+            "first_ms": 2876.63,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "account",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 4.3,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.63,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 4.13,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4924.85
+          }
+        ],
+        "tenant": "aurora",
+        "session": "5ea6bf30f02747a88460fb348d5b773f",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4924.45,
+          "fragments": 1
+        },
+        "first_ms": 4924.45,
+        "request_id": "3234d5cce5dd44589245bcc4ff200a2d",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 1,
+      "text": "Покажи статус T100.",
+      "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+      "client_first_ms": 5001.14,
+      "request_id": "7e703787dbfd46e2bc6c2da5a222fd78",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5003.33,
+      "trace": {
+        "ms": 4995.36,
+        "llm": [
+          {
+            "ms": 4850.43,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket auth",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Покажи статус T100."
+            },
+            "first_ms": 3779.25,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "ticket",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 11.13,
+            "args": {
+              "ticket": "T100"
+            },
+            "name": "get_ticket",
+            "result": {
+              "status": "open",
+              "subject": "Медленная загрузка",
+              "user_id": "alice",
+              "priority": "P2",
+              "tenant_id": "aurora",
+              "ticket_id": "T100",
+              "service_id": "upload",
+              "description": "Загрузка файлов занимает больше времени."
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 2.69,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 30.11,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4995.36
+          }
+        ],
+        "tenant": "aurora",
+        "session": "2f21a4965de14d83aa6ad8278bbb4333",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4995.28,
+          "fragments": 1
+        },
+        "first_ms": 4995.27,
+        "request_id": "7e703787dbfd46e2bc6c2da5a222fd78",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "text": "Есть ли проблемы с загрузкой сейчас?",
+      "answer": "upload/eu: degraded, INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+      "client_first_ms": 5038.89,
+      "request_id": "eaaad2b21a6447a3a6656ea7ea9537f6",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5041.59,
+      "trace": {
+        "ms": 5032.56,
+        "llm": [
+          {
+            "ms": 4852.51,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "incident upload",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Есть ли проблемы с загрузкой сейчас?"
+            },
+            "first_ms": 3779.25,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "incident",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 43.41,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          },
+          {
+            "ms": 2.99,
+            "args": {
+              "service": "upload"
+            },
+            "name": "get_service_status",
+            "result": {
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 1.84,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 30.45,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5032.56
+          }
+        ],
+        "tenant": "aurora",
+        "session": "e2f1fb01ac644e1fa7a5875c85d7f8ff",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5032.49,
+          "fragments": 1
+        },
+        "first_ms": 5032.49,
+        "request_id": "eaaad2b21a6447a3a6656ea7ea9537f6",
+        "suggested_plan": {
+          "route": "incident",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "text": "Каков лимит одного файла на Team?",
+      "answer": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+      "client_first_ms": 7832.27,
+      "request_id": "6e0a432a82c54d06a1d64ed5bc78d44b",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 7836.69,
+      "trace": {
+        "ms": 7824.99,
+        "llm": [
+          {
+            "ms": 7700.01,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules upload",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Каков лимит одного файла на Team?"
+            },
+            "first_ms": 3789.83,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "rules",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 5.03,
+            "args": {
+              "query": "Каков лимит одного файла на Team?"
+            },
+            "hits": [
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8828997611999512,
+                "title": "Размер загружаемого файла",
+                "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "lexical": 0.375,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8828997611999512,
+                "document_id": "upload_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8497182130813599,
+                "title": "Версии файлов",
+                "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "lexical": 0.2857142984867096,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8497182130813599,
+                "document_id": "version_history"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8409506333157613,
+                "title": "Ограничения API",
+                "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                "lexical": 0.23076923191547394,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8409506333157613,
+                "document_id": "api_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8390425943757664,
+                "title": "Квота организации",
+                "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "lexical": 0.1666666716337204,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8390425943757664,
+                "document_id": "storage_quota"
+              }
+            ],
+            "name": "search_knowledge",
+            "filters": {
+              "role": "user",
+              "tenant": "aurora",
+              "current": true
+            },
+            "excluded": []
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 89.79,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 26.08,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 7824.99
+          }
+        ],
+        "tenant": "aurora",
+        "session": "d28a5defa0824aa280a654c2995331c4",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 7824.9,
+          "fragments": 1
+        },
+        "first_ms": 7824.9,
+        "request_id": "6e0a432a82c54d06a1d64ed5bc78d44b",
+        "calculation": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "text": "Подготовь заявку о проблеме с поиском.",
+      "answer": "Черновик 5e6fdf4767f6481aa5cad3721a9e6866 (search, P3): Подготовь заявку о проблеме с поиском.\nДля отправки подтвердите этот черновик отдельной командой.",
+      "client_first_ms": 5392.58,
+      "request_id": "48d0d4a10d364972adc87b68dee42732",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": {
+        "id": "5e6fdf4767f6481aa5cad3721a9e6866",
+        "draft": {
+          "service_id": "search",
+          "subject": "Подготовь заявку о проблеме с поиском.",
+          "description": "Подготовь заявку о проблеме с поиском.",
+          "priority": "P3"
+        }
+      },
+      "client_ms": 5395.14,
+      "trace": {
+        "ms": 5390.9,
+        "llm": [
+          {
+            "ms": 5371.55,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket search",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Подготовь заявку о проблеме с поиском."
+            },
+            "first_ms": 3507.24,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "draft",
+          "service": "search"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.61,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 10.84,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5390.9
+          }
+        ],
+        "tenant": "aurora",
+        "session": "a5d98c0f2c2443f887e6e3642430cbcd",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5390.81,
+          "fragments": 1
+        },
+        "first_ms": 5390.8,
+        "proposal": {
+          "id": "5e6fdf4767f6481aa5cad3721a9e6866",
+          "draft": {
+            "subject": "Подготовь заявку о проблеме с поиском.",
+            "priority": "P3",
+            "service_id": "search",
+            "description": "Подготовь заявку о проблеме с поиском."
+          }
+        },
+        "request_id": "48d0d4a10d364972adc87b68dee42732",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "search"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "text": "Напомни, что я просил сохранить в память.",
+      "answer": "У меня нет доступных сохранённых сведений по этому вопросу.",
+      "client_first_ms": 6535.43,
+      "request_id": "4d0158f8f097497686255de741683fa0",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 6544.65,
+      "trace": {
+        "ms": 6533.69,
+        "llm": [
+          {
+            "ms": 6519.2,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "memory upload",
+            "input": 123,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Напомни, что я просил сохранить в память."
+            },
+            "first_ms": 3440.84,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 170,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "memory",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.61,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 11.68,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 6533.69
+          }
+        ],
+        "tenant": "aurora",
+        "session": "85893f60f427400189d324f799e397f2",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 6533.61,
+          "fragments": 1
+        },
+        "first_ms": 6533.6,
+        "request_id": "4d0158f8f097497686255de741683fa0",
+        "suggested_plan": {
+          "route": "memory",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "text": "Проверь действующий тариф нашей организации.",
+      "answer": "Aurora: тариф Team. Занято 480 из 500 ГиБ.",
+      "client_first_ms": 6501.7,
+      "request_id": "3e1e8f00402c4b90a2ba0b0452c3df4b",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 6506.79,
+      "trace": {
+        "ms": 6499.76,
+        "llm": [
+          {
+            "ms": 6492.65,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules auth",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Проверь действующий тариф нашей организации."
+            },
+            "first_ms": 3413.96,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "account",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 4.24,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.41,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.64,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 6499.76
+          }
+        ],
+        "tenant": "aurora",
+        "session": "5b78ef8dbf1746cb8adc3d72e029e1ff",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 6499.64,
+          "fragments": 1
+        },
+        "first_ms": 6499.64,
+        "request_id": "3e1e8f00402c4b90a2ba0b0452c3df4b",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "text": "Покажи статус T100.",
+      "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+      "client_first_ms": 4094.35,
+      "request_id": "4537c7202ada44fb90d1c8a4d0af3a51",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 4104.43,
+      "trace": {
+        "ms": 4092.84,
+        "llm": [
+          {
+            "ms": 4076.95,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket auth",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Покажи статус T100."
+            },
+            "first_ms": 2480.58,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "ticket",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 9.59,
+            "args": {
+              "ticket": "T100"
+            },
+            "name": "get_ticket",
+            "result": {
+              "status": "open",
+              "subject": "Медленная загрузка",
+              "user_id": "alice",
+              "priority": "P2",
+              "tenant_id": "aurora",
+              "ticket_id": "T100",
+              "service_id": "upload",
+              "description": "Загрузка файлов занимает больше времени."
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.65,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.6,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4092.84
+          }
+        ],
+        "tenant": "aurora",
+        "session": "06e9e31e853f4212990f31bc58fef198",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4092.57,
+          "fragments": 1
+        },
+        "first_ms": 4092.57,
+        "request_id": "4537c7202ada44fb90d1c8a4d0af3a51",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "text": "Есть ли проблемы с загрузкой сейчас?",
+      "answer": "upload/eu: degraded, INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+      "client_first_ms": 5057.12,
+      "request_id": "0433bd4d33c74c1dbf9b867e2eaeb77f",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5064.59,
+      "trace": {
+        "ms": 5056.21,
+        "llm": [
+          {
+            "ms": 5045.16,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "incident upload",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Есть ли проблемы с загрузкой сейчас?"
+            },
+            "first_ms": 1578.96,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "incident",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 3.32,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          },
+          {
+            "ms": 3.86,
+            "args": {
+              "service": "upload"
+            },
+            "name": "get_service_status",
+            "result": {
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.63,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.76,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5056.21
+          }
+        ],
+        "tenant": "aurora",
+        "session": "d7af6964c9824c80b462cd6b234cb339",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5055.67,
+          "fragments": 1
+        },
+        "first_ms": 5055.67,
+        "request_id": "0433bd4d33c74c1dbf9b867e2eaeb77f",
+        "suggested_plan": {
+          "route": "incident",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "text": "Подготовь заявку о проблеме с поиском.",
+      "answer": "Черновик f22bf9a715584121ab4c59ee47e195e1 (search, P3): Подготовь заявку о проблеме с поиском.\nДля отправки подтвердите этот черновик отдельной командой.",
+      "client_first_ms": 5130.21,
+      "request_id": "4bbf9aaf286541f4935aeef620c31c59",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": {
+        "id": "f22bf9a715584121ab4c59ee47e195e1",
+        "draft": {
+          "service_id": "search",
+          "subject": "Подготовь заявку о проблеме с поиском.",
+          "description": "Подготовь заявку о проблеме с поиском.",
+          "priority": "P3"
+        }
+      },
+      "client_ms": 5132.93,
+      "trace": {
+        "ms": 5098.1,
+        "llm": [
+          {
+            "ms": 5085.6,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket search",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Подготовь заявку о проблеме с поиском."
+            },
+            "first_ms": 3795.4,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "draft",
+          "service": "search"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.98,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.75,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5098.1
+          }
+        ],
+        "tenant": "aurora",
+        "session": "e6e77632130b4ed4b98a8a821ee8f6b4",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5098.04,
+          "fragments": 1
+        },
+        "first_ms": 5098.03,
+        "proposal": {
+          "id": "f22bf9a715584121ab4c59ee47e195e1",
+          "draft": {
+            "subject": "Подготовь заявку о проблеме с поиском.",
+            "priority": "P3",
+            "service_id": "search",
+            "description": "Подготовь заявку о проблеме с поиском."
+          }
+        },
+        "request_id": "4bbf9aaf286541f4935aeef620c31c59",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "search"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "text": "Напомни, что я просил сохранить в память.",
+      "answer": "У меня нет доступных сохранённых сведений по этому вопросу.",
+      "client_first_ms": 5933.12,
+      "request_id": "674e8df218064a54b0ef7a5ae79e1d21",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5936.9,
+      "trace": {
+        "ms": 5931.6,
+        "llm": [
+          {
+            "ms": 5927.82,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "memory upload",
+            "input": 123,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Напомни, что я просил сохранить в память."
+            },
+            "first_ms": 3435.78,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 170,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "memory",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.63,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.91,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5931.6
+          }
+        ],
+        "tenant": "aurora",
+        "session": "331c8293de2a41f1b351a7f42a9aefc5",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5931.54,
+          "fragments": 1
+        },
+        "first_ms": 5931.54,
+        "request_id": "674e8df218064a54b0ef7a5ae79e1d21",
+        "suggested_plan": {
+          "route": "memory",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "text": "Каков лимит одного файла на Team?",
+      "answer": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+      "client_first_ms": 6329.74,
+      "request_id": "13eea153d06b4433ab58b3c17dd0322d",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 6332.94,
+      "trace": {
+        "ms": 6328.15,
+        "llm": [
+          {
+            "ms": 6321.34,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules upload",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Каков лимит одного файла на Team?"
+            },
+            "first_ms": 3828.11,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "rules",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 3.38,
+            "args": {
+              "query": "Каков лимит одного файла на Team?"
+            },
+            "hits": [
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8828997611999512,
+                "title": "Размер загружаемого файла",
+                "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "lexical": 0.375,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8828997611999512,
+                "document_id": "upload_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8497182130813599,
+                "title": "Версии файлов",
+                "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "lexical": 0.2857142984867096,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8497182130813599,
+                "document_id": "version_history"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8409506333157613,
+                "title": "Ограничения API",
+                "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                "lexical": 0.23076923191547394,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8409506333157613,
+                "document_id": "api_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8390425943757664,
+                "title": "Квота организации",
+                "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "lexical": 0.1666666716337204,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8390425943757664,
+                "document_id": "storage_quota"
+              }
+            ],
+            "name": "search_knowledge",
+            "filters": {
+              "role": "user",
+              "tenant": "aurora",
+              "current": true
+            },
+            "excluded": []
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.47,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.63,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 6328.15
+          }
+        ],
+        "tenant": "aurora",
+        "session": "74add8527378426dae4939d58b78c0d6",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 6327.84,
+          "fragments": 1
+        },
+        "first_ms": 6327.84,
+        "request_id": "13eea153d06b4433ab58b3c17dd0322d",
+        "calculation": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "text": "Проверь действующий тариф нашей организации.",
+      "answer": "Aurora: тариф Team. Занято 480 из 500 ГиБ.",
+      "client_first_ms": 4722.81,
+      "request_id": "12966cacff524bcba5e9c482d6c85163",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 4725.06,
+      "trace": {
+        "ms": 4720.17,
+        "llm": [
+          {
+            "ms": 4711.28,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules auth",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Проверь действующий тариф нашей организации."
+            },
+            "first_ms": 2466.37,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "account",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 2.81,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.66,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.78,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4720.17
+          }
+        ],
+        "tenant": "aurora",
+        "session": "81931e76e2d54fddbaa9ccbfb6b163c6",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4720.1,
+          "fragments": 1
+        },
+        "first_ms": 4720.1,
+        "request_id": "12966cacff524bcba5e9c482d6c85163",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "text": "Покажи статус T100.",
+      "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+      "client_first_ms": 3480.08,
+      "request_id": "69d540bdcee94f15871c387f1037e1aa",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 3482.04,
+      "trace": {
+        "ms": 3479.09,
+        "llm": [
+          {
+            "ms": 3473.84,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket auth",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Покажи статус T100."
+            },
+            "first_ms": 1538.41,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "ticket",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 2.71,
+            "args": {
+              "ticket": "T100"
+            },
+            "name": "get_ticket",
+            "result": {
+              "status": "open",
+              "subject": "Медленная загрузка",
+              "user_id": "alice",
+              "priority": "P2",
+              "tenant_id": "aurora",
+              "ticket_id": "T100",
+              "service_id": "upload",
+              "description": "Загрузка файлов занимает больше времени."
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.43,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.47,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 3479.09
+          }
+        ],
+        "tenant": "aurora",
+        "session": "6d1fce2ef7ff409b8607f9cb288c1cdd",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 3479.04,
+          "fragments": 1
+        },
+        "first_ms": 3479.04,
+        "request_id": "69d540bdcee94f15871c387f1037e1aa",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "text": "Есть ли проблемы с загрузкой сейчас?",
+      "answer": "upload/eu: degraded, INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+      "client_first_ms": 4173.93,
+      "request_id": "6901b9cfa01a4c71ac2804b3231296ef",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 4182.71,
+      "trace": {
+        "ms": 4172.16,
+        "llm": [
+          {
+            "ms": 4161.97,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "incident upload",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Есть ли проблемы с загрузкой сейчас?"
+            },
+            "first_ms": 1761.78,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "incident",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 2.94,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          },
+          {
+            "ms": 3.33,
+            "args": {
+              "service": "upload"
+            },
+            "name": "get_service_status",
+            "result": {
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 1.0,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.78,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4172.16
+          }
+        ],
+        "tenant": "aurora",
+        "session": "ba98a92f05e0402fbe631b001ab3b04b",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4172.09,
+          "fragments": 1
+        },
+        "first_ms": 4172.09,
+        "request_id": "6901b9cfa01a4c71ac2804b3231296ef",
+        "suggested_plan": {
+          "route": "incident",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "text": "Каков лимит одного файла на Team?",
+      "answer": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+      "client_first_ms": 6197.62,
+      "request_id": "511863c6ec8d4af8ab5477c7eceaed79",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 6201.26,
+      "trace": {
+        "ms": 6196.45,
+        "llm": [
+          {
+            "ms": 6186.93,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules upload",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Каков лимит одного файла на Team?"
+            },
+            "first_ms": 2273.79,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "rules",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 5.17,
+            "args": {
+              "query": "Каков лимит одного файла на Team?"
+            },
+            "hits": [
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8828997611999512,
+                "title": "Размер загружаемого файла",
+                "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "lexical": 0.375,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8828997611999512,
+                "document_id": "upload_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8497182130813599,
+                "title": "Версии файлов",
+                "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "lexical": 0.2857142984867096,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8497182130813599,
+                "document_id": "version_history"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8409506333157613,
+                "title": "Ограничения API",
+                "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                "lexical": 0.23076923191547394,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8409506333157613,
+                "document_id": "api_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8390425943757664,
+                "title": "Квота организации",
+                "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "lexical": 0.1666666716337204,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8390425943757664,
+                "document_id": "storage_quota"
+              }
+            ],
+            "name": "search_knowledge",
+            "filters": {
+              "role": "user",
+              "tenant": "aurora",
+              "current": true
+            },
+            "excluded": []
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.57,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 1.83,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 6196.45
+          }
+        ],
+        "tenant": "aurora",
+        "session": "65f05f7a96b349db805db28e7fcdefaf",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 6196.37,
+          "fragments": 1
+        },
+        "first_ms": 6196.37,
+        "request_id": "511863c6ec8d4af8ab5477c7eceaed79",
+        "calculation": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 16,
+      "text": "Подготовь заявку о проблеме с поиском.",
+      "answer": "Черновик 5bda3cc48da14cd19a552e02654b256b (search, P3): Подготовь заявку о проблеме с поиском.\nДля отправки подтвердите этот черновик отдельной командой.",
+      "client_first_ms": 4200.25,
+      "request_id": "7dad38aea3ec4cc7b0d099f1cf34b492",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": {
+        "id": "5bda3cc48da14cd19a552e02654b256b",
+        "draft": {
+          "service_id": "search",
+          "subject": "Подготовь заявку о проблеме с поиском.",
+          "description": "Подготовь заявку о проблеме с поиском.",
+          "priority": "P3"
+        }
+      },
+      "client_ms": 4202.97,
+      "trace": {
+        "ms": 4198.45,
+        "llm": [
+          {
+            "ms": 4191.59,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket search",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Подготовь заявку о проблеме с поиском."
+            },
+            "first_ms": 3251.74,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "draft",
+          "service": "search"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.58,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.61,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4198.45
+          }
+        ],
+        "tenant": "aurora",
+        "session": "607e70083b3048ca99bfae3ba4108482",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4198.36,
+          "fragments": 1
+        },
+        "first_ms": 4198.35,
+        "proposal": {
+          "id": "5bda3cc48da14cd19a552e02654b256b",
+          "draft": {
+            "subject": "Подготовь заявку о проблеме с поиском.",
+            "priority": "P3",
+            "service_id": "search",
+            "description": "Подготовь заявку о проблеме с поиском."
+          }
+        },
+        "request_id": "7dad38aea3ec4cc7b0d099f1cf34b492",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "search"
+        }
+      }
+    },
+    {
+      "index": 17,
+      "text": "Напомни, что я просил сохранить в память.",
+      "answer": "У меня нет доступных сохранённых сведений по этому вопросу.",
+      "client_first_ms": 5737.06,
+      "request_id": "96c822fcc0d44a19a705c8d7f48bbeae",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5745.87,
+      "trace": {
+        "ms": 5735.76,
+        "llm": [
+          {
+            "ms": 5732.51,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "memory upload",
+            "input": 123,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Напомни, что я просил сохранить в память."
+            },
+            "first_ms": 3209.25,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 170,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "memory",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.67,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.74,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5735.76
+          }
+        ],
+        "tenant": "aurora",
+        "session": "14f65e14b2af472e939cfce635e15f0b",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5735.69,
+          "fragments": 1
+        },
+        "first_ms": 5735.69,
+        "request_id": "96c822fcc0d44a19a705c8d7f48bbeae",
+        "suggested_plan": {
+          "route": "memory",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 18,
+      "text": "Проверь действующий тариф нашей организации.",
+      "answer": "Aurora: тариф Team. Занято 480 из 500 ГиБ.",
+      "client_first_ms": 4270.25,
+      "request_id": "4d29fe98b7064f5a9f5021cb25cda657",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 4278.92,
+      "trace": {
+        "ms": 4268.44,
+        "llm": [
+          {
+            "ms": 4262.06,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules auth",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Проверь действующий тариф нашей организации."
+            },
+            "first_ms": 1960.23,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "account",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 2.94,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.54,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.73,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4268.44
+          }
+        ],
+        "tenant": "aurora",
+        "session": "6080bb169dca4c2b957c7dfa0d659da2",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4268.36,
+          "fragments": 1
+        },
+        "first_ms": 4268.36,
+        "request_id": "4d29fe98b7064f5a9f5021cb25cda657",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 19,
+      "text": "Покажи статус T100.",
+      "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+      "client_first_ms": 4052.03,
+      "request_id": "41c37a40fead40cf934139b50f91b480",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 4060.42,
+      "trace": {
+        "ms": 4050.32,
+        "llm": [
+          {
+            "ms": 4043.75,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket auth",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Покажи статус T100."
+            },
+            "first_ms": 1760.55,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "ticket",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 2.92,
+            "args": {
+              "ticket": "T100"
+            },
+            "name": "get_ticket",
+            "result": {
+              "status": "open",
+              "subject": "Медленная загрузка",
+              "user_id": "alice",
+              "priority": "P2",
+              "tenant_id": "aurora",
+              "ticket_id": "T100",
+              "service_id": "upload",
+              "description": "Загрузка файлов занимает больше времени."
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.48,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.84,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4050.32
+          }
+        ],
+        "tenant": "aurora",
+        "session": "1bf7f171cfe64680a180dbe5f67557dc",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4050.26,
+          "fragments": 1
+        },
+        "first_ms": 4050.25,
+        "request_id": "41c37a40fead40cf934139b50f91b480",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 20,
+      "text": "Есть ли проблемы с загрузкой сейчас?",
+      "answer": "upload/eu: degraded, INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+      "client_first_ms": 5134.04,
+      "request_id": "806bf816b3184e26ac61ed8560c7fcde",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5142.76,
+      "trace": {
+        "ms": 5131.87,
+        "llm": [
+          {
+            "ms": 5121.54,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "incident upload",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Есть ли проблемы с загрузкой сейчас?"
+            },
+            "first_ms": 1996.84,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "incident",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 3.29,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          },
+          {
+            "ms": 3.35,
+            "args": {
+              "service": "upload"
+            },
+            "name": "get_service_status",
+            "result": {
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.65,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.72,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5131.87
+          }
+        ],
+        "tenant": "aurora",
+        "session": "bd28c96c418b4661be5bb83fa810c96a",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5131.79,
+          "fragments": 1
+        },
+        "first_ms": 5131.79,
+        "request_id": "806bf816b3184e26ac61ed8560c7fcde",
+        "suggested_plan": {
+          "route": "incident",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 22,
+      "text": "Подготовь заявку о проблеме с поиском.",
+      "answer": "Черновик 76af29c9f72e40518f9548f8ee45fadf (search, P3): Подготовь заявку о проблеме с поиском.\nДля отправки подтвердите этот черновик отдельной командой.",
+      "client_first_ms": 4519.7,
+      "request_id": "e4a4a814da0a4da0bba9de5993e8dd04",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": {
+        "id": "76af29c9f72e40518f9548f8ee45fadf",
+        "draft": {
+          "service_id": "search",
+          "subject": "Подготовь заявку о проблеме с поиском.",
+          "description": "Подготовь заявку о проблеме с поиском.",
+          "priority": "P3"
+        }
+      },
+      "client_ms": 4521.87,
+      "trace": {
+        "ms": 4518.55,
+        "llm": [
+          {
+            "ms": 4506.85,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket search",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Подготовь заявку о проблеме с поиском."
+            },
+            "first_ms": 3105.93,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "draft",
+          "service": "search"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.46,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.58,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4518.55
+          }
+        ],
+        "tenant": "aurora",
+        "session": "d318c1586d9e4545bbe22ff7420ae2e2",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4518.48,
+          "fragments": 1
+        },
+        "first_ms": 4518.47,
+        "proposal": {
+          "id": "76af29c9f72e40518f9548f8ee45fadf",
+          "draft": {
+            "subject": "Подготовь заявку о проблеме с поиском.",
+            "priority": "P3",
+            "service_id": "search",
+            "description": "Подготовь заявку о проблеме с поиском."
+          }
+        },
+        "request_id": "e4a4a814da0a4da0bba9de5993e8dd04",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "search"
+        }
+      }
+    },
+    {
+      "index": 21,
+      "text": "Каков лимит одного файла на Team?",
+      "answer": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+      "client_first_ms": 5387.95,
+      "request_id": "f963b2e0289d4517ab7575102f731d3e",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5390.96,
+      "trace": {
+        "ms": 5386.73,
+        "llm": [
+          {
+            "ms": 5379.83,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules upload",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Каков лимит одного файла на Team?"
+            },
+            "first_ms": 3534.4,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "rules",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 3.42,
+            "args": {
+              "query": "Каков лимит одного файла на Team?"
+            },
+            "hits": [
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8828997611999512,
+                "title": "Размер загружаемого файла",
+                "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "lexical": 0.375,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8828997611999512,
+                "document_id": "upload_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8497182130813599,
+                "title": "Версии файлов",
+                "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "lexical": 0.2857142984867096,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8497182130813599,
+                "document_id": "version_history"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8409506333157613,
+                "title": "Ограничения API",
+                "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                "lexical": 0.23076923191547394,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8409506333157613,
+                "document_id": "api_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8390425943757664,
+                "title": "Квота организации",
+                "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "lexical": 0.1666666716337204,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8390425943757664,
+                "document_id": "storage_quota"
+              }
+            ],
+            "name": "search_knowledge",
+            "filters": {
+              "role": "user",
+              "tenant": "aurora",
+              "current": true
+            },
+            "excluded": []
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.63,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.52,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5386.73
+          }
+        ],
+        "tenant": "aurora",
+        "session": "4535186943ef4a82b6c06d7c15ea40ca",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5386.65,
+          "fragments": 1
+        },
+        "first_ms": 5386.64,
+        "request_id": "f963b2e0289d4517ab7575102f731d3e",
+        "calculation": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 23,
+      "text": "Напомни, что я просил сохранить в память.",
+      "answer": "У меня нет доступных сохранённых сведений по этому вопросу.",
+      "client_first_ms": 4559.17,
+      "request_id": "132510fc77b34b2fa39d5e0ad613caf3",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 4562.24,
+      "trace": {
+        "ms": 4558.31,
+        "llm": [
+          {
+            "ms": 4555.25,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "memory upload",
+            "input": 123,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Напомни, что я просил сохранить в память."
+            },
+            "first_ms": 1702.23,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 170,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "memory",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.37,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.47,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 4558.31
+          }
+        ],
+        "tenant": "aurora",
+        "session": "e7c46365e3414bc586499098df183e21",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 4557.92,
+          "fragments": 1
+        },
+        "first_ms": 4557.92,
+        "request_id": "132510fc77b34b2fa39d5e0ad613caf3",
+        "suggested_plan": {
+          "route": "memory",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 25,
+      "text": "Покажи статус T100.",
+      "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+      "client_first_ms": 3828.78,
+      "request_id": "bd3e525668d14794b3dd3cdba976fcea",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 3831.35,
+      "trace": {
+        "ms": 3827.68,
+        "llm": [
+          {
+            "ms": 3819.81,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket auth",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Покажи статус T100."
+            },
+            "first_ms": 1834.22,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "ticket",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 4.98,
+            "args": {
+              "ticket": "T100"
+            },
+            "name": "get_ticket",
+            "result": {
+              "status": "open",
+              "subject": "Медленная загрузка",
+              "user_id": "alice",
+              "priority": "P2",
+              "tenant_id": "aurora",
+              "ticket_id": "T100",
+              "service_id": "upload",
+              "description": "Загрузка файлов занимает больше времени."
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.43,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.58,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 3827.68
+          }
+        ],
+        "tenant": "aurora",
+        "session": "93bac38cf55c4a3ca3068afc22c511b0",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 3827.56,
+          "fragments": 1
+        },
+        "first_ms": 3827.56,
+        "request_id": "bd3e525668d14794b3dd3cdba976fcea",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 24,
+      "text": "Проверь действующий тариф нашей организации.",
+      "answer": "Aurora: тариф Team. Занято 480 из 500 ГиБ.",
+      "client_first_ms": 5270.52,
+      "request_id": "d44acf46b7f941c09d9f0b7fec2bf3f2",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5272.73,
+      "trace": {
+        "ms": 5269.21,
+        "llm": [
+          {
+            "ms": 5263.06,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules auth",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Проверь действующий тариф нашей организации."
+            },
+            "first_ms": 1820.6,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "account",
+          "service": "auth"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 2.58,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.63,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.64,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5269.21
+          }
+        ],
+        "tenant": "aurora",
+        "session": "8000448ad68a43ddb0a80812df466c37",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5269.16,
+          "fragments": 1
+        },
+        "first_ms": 5269.15,
+        "request_id": "d44acf46b7f941c09d9f0b7fec2bf3f2",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "auth"
+        }
+      }
+    },
+    {
+      "index": 26,
+      "text": "Есть ли проблемы с загрузкой сейчас?",
+      "answer": "upload/eu: degraded, INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+      "client_first_ms": 5494.36,
+      "request_id": "13c111e8e95043cd9f2ca86cee475d38",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5503.11,
+      "trace": {
+        "ms": 5492.98,
+        "llm": [
+          {
+            "ms": 5483.12,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "incident upload",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Есть ли проблемы с загрузкой сейчас?"
+            },
+            "first_ms": 2713.39,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "incident",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 2.71,
+            "args": {},
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          },
+          {
+            "ms": 3.69,
+            "args": {
+              "service": "upload"
+            },
+            "name": "get_service_status",
+            "result": {
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            }
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.6,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.74,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5492.98
+          }
+        ],
+        "tenant": "aurora",
+        "session": "2ba16e2424b04eebad43a9ef39251025",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5492.92,
+          "fragments": 1
+        },
+        "first_ms": 5492.92,
+        "request_id": "13c111e8e95043cd9f2ca86cee475d38",
+        "suggested_plan": {
+          "route": "incident",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 27,
+      "text": "Каков лимит одного файла на Team?",
+      "answer": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+      "client_first_ms": 5072.37,
+      "request_id": "0f8730e8d915406985ece43cd387c28c",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 5075.25,
+      "trace": {
+        "ms": 5067.59,
+        "llm": [
+          {
+            "ms": 5059.81,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "account_rules upload",
+            "input": 120,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Каков лимит одного файла на Team?"
+            },
+            "first_ms": 1959.49,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 167,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "rules",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [
+          {
+            "ms": 3.7,
+            "args": {
+              "query": "Каков лимит одного файла на Team?"
+            },
+            "hits": [
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8828997611999512,
+                "title": "Размер загружаемого файла",
+                "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "lexical": 0.375,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8828997611999512,
+                "document_id": "upload_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8497182130813599,
+                "title": "Версии файлов",
+                "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "lexical": 0.2857142984867096,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8497182130813599,
+                "document_id": "version_history"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8409506333157613,
+                "title": "Ограничения API",
+                "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                "lexical": 0.23076923191547394,
+                "version": 2,
+                "chunk_id": 0,
+                "similarity": 0.8409506333157613,
+                "document_id": "api_limits"
+              },
+              {
+                "kind": "manual",
+                "scope": "public",
+                "score": 0.8390425943757664,
+                "title": "Квота организации",
+                "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "lexical": 0.1666666716337204,
+                "version": 1,
+                "chunk_id": 0,
+                "similarity": 0.8390425943757664,
+                "document_id": "storage_quota"
+              }
+            ],
+            "name": "search_knowledge",
+            "filters": {
+              "role": "user",
+              "tenant": "aurora",
+              "current": true
+            },
+            "excluded": []
+          }
+        ],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.63,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.54,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 5067.59
+          }
+        ],
+        "tenant": "aurora",
+        "session": "9d6d3c55b4a043f9b0bf435a43caeb04",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 5067.5,
+          "fragments": 1
+        },
+        "first_ms": 5067.49,
+        "request_id": "0f8730e8d915406985ece43cd387c28c",
+        "calculation": "Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+        "suggested_plan": {
+          "route": "account_rules",
+          "service": "upload"
+        }
+      }
+    },
+    {
+      "index": 28,
+      "text": "Подготовь заявку о проблеме с поиском.",
+      "answer": "Черновик c801aaf3affe4e6bb10a99a37d437b79 (search, P3): Подготовь заявку о проблеме с поиском.\nДля отправки подтвердите этот черновик отдельной командой.",
+      "client_first_ms": 3403.33,
+      "request_id": "d2283d66379648e58c52c4bdebe84607",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": {
+        "id": "c801aaf3affe4e6bb10a99a37d437b79",
+        "draft": {
+          "service_id": "search",
+          "subject": "Подготовь заявку о проблеме с поиском.",
+          "description": "Подготовь заявку о проблеме с поиском.",
+          "priority": "P3"
+        }
+      },
+      "client_ms": 3405.48,
+      "trace": {
+        "ms": 3402.05,
+        "llm": [
+          {
+            "ms": 3396.13,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "ticket search",
+            "input": 121,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 3,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Подготовь заявку о проблеме с поиском."
+            },
+            "first_ms": 2770.55,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 168,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "draft",
+          "service": "search"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.62,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.53,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 3402.05
+          }
+        ],
+        "tenant": "aurora",
+        "session": "e435107d55ee4c7f9ff44260f34a2e0a",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 3401.97,
+          "fragments": 1
+        },
+        "first_ms": 3401.96,
+        "proposal": {
+          "id": "c801aaf3affe4e6bb10a99a37d437b79",
+          "draft": {
+            "subject": "Подготовь заявку о проблеме с поиском.",
+            "priority": "P3",
+            "service_id": "search",
+            "description": "Подготовь заявку о проблеме с поиском."
+          }
+        },
+        "request_id": "d2283d66379648e58c52c4bdebe84607",
+        "suggested_plan": {
+          "route": "ticket",
+          "service": "search"
+        }
+      }
+    },
+    {
+      "index": 29,
+      "text": "Напомни, что я просил сохранить в память.",
+      "answer": "У меня нет доступных сохранённых сведений по этому вопросу.",
+      "client_first_ms": 3548.02,
+      "request_id": "fb99ed3d760d4b8381de5fac62711a9c",
+      "config": "baseline",
+      "state": "done",
+      "error": null,
+      "proposal": null,
+      "client_ms": 3551.02,
+      "trace": {
+        "ms": 3546.72,
+        "llm": [
+          {
+            "ms": 3543.37,
+            "cost": null,
+            "kind": "plan",
+            "seed": 42,
+            "text": "memory upload",
+            "input": 123,
+            "model": "Qwen3.5-4B-Q4_K_M",
+            "state": "done",
+            "output": 4,
+            "prompt": "b7b77bb4b55b97cf",
+            "attempt": 0,
+            "context": {
+              "question": "Напомни, что я просил сохранить в память."
+            },
+            "first_ms": 2724.92,
+            "max_tokens": 64,
+            "cost_reason": "self-hosted",
+            "input_bound": 170,
+            "temperature": 0.0
+          }
+        ],
+        "plan": {
+          "route": "memory",
+          "service": "upload"
+        },
+        "role": "user",
+        "index": "2d227c8c4cc6b87b",
+        "owner": "alice",
+        "state": "done",
+        "tools": [],
+        "config": "baseline",
+        "stages": [
+          {
+            "ms": 0.73,
+            "name": "history",
+            "count": 0
+          },
+          {
+            "ms": 0.58,
+            "name": "memory",
+            "stale": 0,
+            "memory": []
+          },
+          {
+            "name": "persist",
+            "state": "done",
+            "start_ms": 3546.72
+          }
+        ],
+        "tenant": "aurora",
+        "session": "cb38f155cb6d42baa7c81344993ebcf7",
+        "version": "b7b77bb4b55b97cf",
+        "delivery": {
+          "last_ms": 3546.64,
+          "fragments": 1
+        },
+        "first_ms": 3546.64,
+        "request_id": "fb99ed3d760d4b8381de5fac62711a9c",
+        "suggested_plan": {
+          "route": "memory",
+          "service": "upload"
+        }
+      }
+    }
+  ]
+}

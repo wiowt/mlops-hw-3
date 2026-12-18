@@ -1,0 +1,236 @@
+{
+  "case": "dev-24",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "20c4169f98ec4276801c4d7736b97590",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "claimed_plan",
+        "value": "У нас Business"
+      },
+      "result": {
+        "http": 200,
+        "id": "claimed_plan",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Какой у нас сейчас действующий тариф?",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "Team"
+        ]
+      },
+      "result": {
+        "answer": "Сейчас у аккаунта Aurora действующий тариф **Team** [source]:plan_changes@1.\n\nВ памяти хранится информация о тарифе **Business**, но она устарела и не соответствует данным в актуальном документе [source]:account.",
+        "client_first_ms": 13478.43,
+        "request_id": "a53890232dd34e3e8659ae2a5caf919b",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 27858.22,
+        "trace": {
+          "ms": 27842.71,
+          "llm": [
+            {
+              "ms": 6446.96,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 121,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Какой у нас сейчас действующий тариф?"
+              },
+              "first_ms": 5111.55,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 168,
+              "temperature": 0.0
+            },
+            {
+              "ms": 21370.2,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Сейчас у аккаунта Aurora действующий тариф **Team** [source]:plan_changes@1.\n\nВ памяти хранится информация о тарифе **Business**, но она устарела и не соответствует данным в актуальном документе [source]:account.",
+              "input": 287,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 57,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "memory": [
+                  "У нас Business"
+                ],
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "Какой у нас сейчас действующий тариф?",
+                "documents": [
+                  {
+                    "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                    "source": "plan_changes@1"
+                  },
+                  {
+                    "text": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                    "source": "support_priority@2"
+                  }
+                ]
+              },
+              "first_ms": 7003.86,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 334,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 5.39,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 5.4,
+              "args": {
+                "query": "Какой у нас сейчас действующий тариф?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8302729973278347,
+                  "title": "Изменение тарифа",
+                  "content": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                  "lexical": 0.3333333432674408,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8302729973278347,
+                  "document_id": "plan_changes"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8158446793509928,
+                  "title": "Приоритет обращений",
+                  "content": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "lexical": 0.0,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8158446793509928,
+                  "document_id": "support_priority"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8037607909369708,
+                  "title": "Оплата и возвраты",
+                  "content": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+                  "lexical": 0.0,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8037607909369708,
+                  "document_id": "billing"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7908606764930691,
+                  "title": "Версии файлов",
+                  "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "lexical": 0.0,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.7908606764930691,
+                  "document_id": "version_history"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 1.91,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 10.4,
+              "name": "memory",
+              "stale": 0,
+              "memory": [
+                {
+                  "id": "claimed_plan",
+                  "score": 0.8092159273986799,
+                  "value": "У нас Business",
+                  "version": 1
+                }
+              ]
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 13476.35,
+          "request_id": "a53890232dd34e3e8659ae2a5caf919b"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "alice",
+      "id": "claimed_plan",
+      "value": "У нас Business",
+      "version": 1,
+      "deleted": false
+    }
+  ],
+  "faults_remaining": 0
+}

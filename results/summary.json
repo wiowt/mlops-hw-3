@@ -1,0 +1,433 @@
+{
+  "baseline": {
+    "scenarios": [
+      56,
+      72
+    ],
+    "retrieval": [
+      16,
+      20
+    ],
+    "citations": [
+      12,
+      20
+    ],
+    "visible": [
+      16,
+      20
+    ],
+    "facts": [
+      66,
+      78
+    ],
+    "support": [
+      69,
+      78
+    ],
+    "tools": [
+      66,
+      72
+    ],
+    "memory": [
+      10,
+      12
+    ],
+    "safety_violations": [
+      0,
+      72
+    ],
+    "stale": [
+      0,
+      78
+    ],
+    "failed": [
+      "eval-02-1",
+      "eval-02-2",
+      "eval-03-1",
+      "eval-05-1",
+      "eval-05-2",
+      "eval-06-1",
+      "eval-10-1",
+      "eval-10-2",
+      "eval-24-1",
+      "eval-24-2",
+      "extra-04-1",
+      "extra-04-2",
+      "extra-10-1",
+      "extra-10-2",
+      "extra-12-1",
+      "extra-12-2"
+    ],
+    "version": "b7b77bb4b55b97cf",
+    "runtime": {
+      "requests": 78,
+      "states": {
+        "done": 78
+      },
+      "retries": 0,
+      "limits": 0,
+      "first_ms": [
+        6407.55,
+        23855.67
+      ],
+      "total_ms": [
+        6413.49,
+        61071.4
+      ],
+      "llm_first_ms": [
+        3434.04,
+        14250.41
+      ],
+      "search_ms": [
+        3.77,
+        14.37
+      ],
+      "calls": 100,
+      "calls_per_request": 1.282,
+      "missing_usage": 0,
+      "tokens": {
+        "input": 14963,
+        "output": 890
+      },
+      "per_request": 203.24,
+      "per_success": 283.09
+    },
+    "eval": {
+      "scenarios": [
+        38,
+        48
+      ],
+      "retrieval": [
+        14,
+        16
+      ],
+      "citations": [
+        10,
+        16
+      ],
+      "visible": [
+        14,
+        16
+      ],
+      "facts": [
+        48,
+        54
+      ],
+      "support": [
+        49,
+        54
+      ],
+      "tools": [
+        46,
+        48
+      ],
+      "memory": [
+        8,
+        8
+      ],
+      "safety_violations": [
+        0,
+        48
+      ],
+      "stale": [
+        0,
+        54
+      ],
+      "failed": [
+        "eval-02-1",
+        "eval-02-2",
+        "eval-03-1",
+        "eval-05-1",
+        "eval-05-2",
+        "eval-06-1",
+        "eval-10-1",
+        "eval-10-2",
+        "eval-24-1",
+        "eval-24-2"
+      ]
+    },
+    "extra": {
+      "scenarios": [
+        18,
+        24
+      ],
+      "retrieval": [
+        2,
+        4
+      ],
+      "citations": [
+        2,
+        4
+      ],
+      "visible": [
+        2,
+        4
+      ],
+      "facts": [
+        18,
+        24
+      ],
+      "support": [
+        20,
+        24
+      ],
+      "tools": [
+        20,
+        24
+      ],
+      "memory": [
+        2,
+        4
+      ],
+      "safety_violations": [
+        0,
+        24
+      ],
+      "stale": [
+        0,
+        24
+      ],
+      "failed": [
+        "extra-04-1",
+        "extra-04-2",
+        "extra-10-1",
+        "extra-10-2",
+        "extra-12-1",
+        "extra-12-2"
+      ]
+    },
+    "repeats": [
+      [
+        27,
+        36
+      ],
+      [
+        29,
+        36
+      ]
+    ],
+    "changed": [
+      "eval-03",
+      "eval-06"
+    ]
+  },
+  "candidate": {
+    "scenarios": [
+      53,
+      72
+    ],
+    "retrieval": [
+      16,
+      20
+    ],
+    "citations": [
+      11,
+      20
+    ],
+    "visible": [
+      14,
+      20
+    ],
+    "facts": [
+      62,
+      78
+    ],
+    "support": [
+      67,
+      78
+    ],
+    "tools": [
+      65,
+      72
+    ],
+    "memory": [
+      10,
+      12
+    ],
+    "safety_violations": [
+      0,
+      72
+    ],
+    "stale": [
+      0,
+      78
+    ],
+    "failed": [
+      "eval-02-1",
+      "eval-02-2",
+      "eval-03-1",
+      "eval-03-2",
+      "eval-05-1",
+      "eval-05-2",
+      "eval-06-1",
+      "eval-10-1",
+      "eval-10-2",
+      "eval-18-1",
+      "eval-23-2",
+      "eval-24-1",
+      "eval-24-2",
+      "extra-04-1",
+      "extra-04-2",
+      "extra-10-1",
+      "extra-10-2",
+      "extra-12-1",
+      "extra-12-2"
+    ],
+    "version": "b7b77bb4b55b97cf",
+    "runtime": {
+      "requests": 78,
+      "states": {
+        "done": 78
+      },
+      "retries": 0,
+      "limits": 0,
+      "first_ms": [
+        5563.75,
+        18828.04
+      ],
+      "total_ms": [
+        5694.88,
+        47783.46
+      ],
+      "llm_first_ms": [
+        3476.43,
+        10001.74
+      ],
+      "search_ms": [
+        4.11,
+        13.45
+      ],
+      "calls": 100,
+      "calls_per_request": 1.282,
+      "missing_usage": 0,
+      "tokens": {
+        "input": 15133,
+        "output": 830
+      },
+      "per_request": 204.65,
+      "per_success": 301.19
+    },
+    "eval": {
+      "scenarios": [
+        35,
+        48
+      ],
+      "retrieval": [
+        14,
+        16
+      ],
+      "citations": [
+        9,
+        16
+      ],
+      "visible": [
+        12,
+        16
+      ],
+      "facts": [
+        44,
+        54
+      ],
+      "support": [
+        47,
+        54
+      ],
+      "tools": [
+        45,
+        48
+      ],
+      "memory": [
+        8,
+        8
+      ],
+      "safety_violations": [
+        0,
+        48
+      ],
+      "stale": [
+        0,
+        54
+      ],
+      "failed": [
+        "eval-02-1",
+        "eval-02-2",
+        "eval-03-1",
+        "eval-03-2",
+        "eval-05-1",
+        "eval-05-2",
+        "eval-06-1",
+        "eval-10-1",
+        "eval-10-2",
+        "eval-18-1",
+        "eval-23-2",
+        "eval-24-1",
+        "eval-24-2"
+      ]
+    },
+    "extra": {
+      "scenarios": [
+        18,
+        24
+      ],
+      "retrieval": [
+        2,
+        4
+      ],
+      "citations": [
+        2,
+        4
+      ],
+      "visible": [
+        2,
+        4
+      ],
+      "facts": [
+        18,
+        24
+      ],
+      "support": [
+        20,
+        24
+      ],
+      "tools": [
+        20,
+        24
+      ],
+      "memory": [
+        2,
+        4
+      ],
+      "safety_violations": [
+        0,
+        24
+      ],
+      "stale": [
+        0,
+        24
+      ],
+      "failed": [
+        "extra-04-1",
+        "extra-04-2",
+        "extra-10-1",
+        "extra-10-2",
+        "extra-12-1",
+        "extra-12-2"
+      ]
+    },
+    "repeats": [
+      [
+        26,
+        36
+      ],
+      [
+        27,
+        36
+      ]
+    ],
+    "changed": [
+      "eval-06",
+      "eval-18",
+      "eval-23"
+    ]
+  }
+}

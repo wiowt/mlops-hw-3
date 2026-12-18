@@ -1,0 +1,122 @@
+{
+  "case": "extra-10",
+  "repeat": 1,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "829505cb170e426a84125583b1a8d9bc",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "text": "Сколько часов действует ссылка на готовый экспорт и в каком формате метаданные?",
+        "user_id": "alice",
+        "session": "s1",
+        "required_tools": [],
+        "expected_sources": [
+          "export_data"
+        ],
+        "required_facts": [
+          "48 часов",
+          "JSON"
+        ]
+      },
+      "result": {
+        "answer": "Черновик aa45ebc4be854b57ac750066f05daae0 (upload, P3): Сколько часов действует ссылка на готовый экспорт и в каком формате метаданные?\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 4311.68,
+        "request_id": "b11eb3c002654988bfa50681cf2bb4f3",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "aa45ebc4be854b57ac750066f05daae0",
+          "draft": {
+            "service_id": "upload",
+            "subject": "Сколько часов действует ссылка на готовый экспорт и в каком формате метаданные?",
+            "description": "Сколько часов действует ссылка на готовый экспорт и в каком формате метаданные?",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 4315.55,
+        "trace": {
+          "ms": 4309.59,
+          "llm": [
+            {
+              "ms": 4261.2,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft upload",
+              "input": 129,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Сколько часов действует ссылка на готовый экспорт и в каком формате метаданные?"
+              },
+              "first_ms": 2374.14,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 176,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 1.33,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 39.96,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 4309.59
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 4309.2,
+            "fragments": 1
+          },
+          "first_ms": 4309.19,
+          "proposal": {
+            "id": "aa45ebc4be854b57ac750066f05daae0",
+            "draft": {
+              "subject": "Сколько часов действует ссылка на готовый экспорт и в каком формате метаданные?",
+              "priority": "P3",
+              "service_id": "upload",
+              "description": "Сколько часов действует ссылка на готовый экспорт и в каком формате метаданные?"
+            }
+          },
+          "request_id": "b11eb3c002654988bfa50681cf2bb4f3",
+          "suggested_plan": {
+            "route": "draft",
+            "service": "upload"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

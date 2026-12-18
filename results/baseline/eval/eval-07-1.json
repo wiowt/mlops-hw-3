@@ -1,0 +1,118 @@
+{
+  "case": "eval-07",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "bdc5f023edbc4d749909dd59cbc31324",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Я думаю, у нас Starter. Проверь фактический тариф.",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "Business"
+        ]
+      },
+      "result": {
+        "answer": "Borealis: тариф Business. Занято 1200 из 5000 ГиБ.",
+        "client_first_ms": 3050.25,
+        "request_id": "cf198c249a164beb96362898215656ef",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 3054.26,
+        "trace": {
+          "ms": 3048.78,
+          "llm": [
+            {
+              "ms": 3021.47,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 125,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Я думаю, у нас Starter. Проверь фактический тариф."
+              },
+              "first_ms": 1736.36,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 172,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "boris",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 5.69,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Borealis",
+                "plan": "Business",
+                "region": "us",
+                "tenant_id": "borealis",
+                "storage_used_gib": 1200,
+                "storage_limit_gib": 5000
+              }
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 1.71,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 16.89,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 3048.78
+            }
+          ],
+          "tenant": "borealis",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 3048.33,
+            "fragments": 1
+          },
+          "first_ms": 3048.33,
+          "request_id": "cf198c249a164beb96362898215656ef",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

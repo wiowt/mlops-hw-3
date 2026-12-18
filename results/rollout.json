@@ -1,0 +1,109 @@
+{
+  "session": "release-189ee680e345",
+  "steps": [
+    {
+      "health": {
+        "postgres": true,
+        "vector": true,
+        "domain": true,
+        "llm": true,
+        "version": "b7b77bb4b55b97cf",
+        "config": "baseline",
+        "indexed": 22
+      },
+      "history": [
+        {
+          "id": "74de71ec31064b8687d696825e517cf6",
+          "question": "Покажи статус T100.",
+          "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+          "state": "done",
+          "version": "baseline"
+        }
+      ]
+    },
+    {
+      "health": {
+        "postgres": true,
+        "vector": true,
+        "domain": true,
+        "llm": true,
+        "version": "b7b77bb4b55b97cf",
+        "config": "candidate",
+        "indexed": 22
+      },
+      "history": [
+        {
+          "id": "74de71ec31064b8687d696825e517cf6",
+          "question": "Покажи статус T100.",
+          "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+          "state": "done",
+          "version": "baseline"
+        },
+        {
+          "id": "92ebbb8328144888b756de9ebeaf7e32",
+          "question": "Покажи статус T100.",
+          "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+          "state": "done",
+          "version": "candidate"
+        }
+      ]
+    },
+    {
+      "health": {
+        "postgres": true,
+        "vector": true,
+        "domain": true,
+        "llm": true,
+        "version": "b7b77bb4b55b97cf",
+        "config": "baseline",
+        "indexed": 22
+      },
+      "history": [
+        {
+          "id": "74de71ec31064b8687d696825e517cf6",
+          "question": "Покажи статус T100.",
+          "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+          "state": "done",
+          "version": "baseline"
+        },
+        {
+          "id": "92ebbb8328144888b756de9ebeaf7e32",
+          "question": "Покажи статус T100.",
+          "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+          "state": "done",
+          "version": "candidate"
+        },
+        {
+          "id": "6368c04c173d49619759bd7219558cac",
+          "question": "Покажи статус T100.",
+          "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+          "state": "done",
+          "version": "baseline"
+        }
+      ]
+    }
+  ],
+  "after_restart": [
+    {
+      "id": "74de71ec31064b8687d696825e517cf6",
+      "question": "Покажи статус T100.",
+      "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+      "state": "done",
+      "version": "baseline"
+    },
+    {
+      "id": "92ebbb8328144888b756de9ebeaf7e32",
+      "question": "Покажи статус T100.",
+      "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+      "state": "done",
+      "version": "candidate"
+    },
+    {
+      "id": "6368c04c173d49619759bd7219558cac",
+      "question": "Покажи статус T100.",
+      "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+      "state": "done",
+      "version": "baseline"
+    }
+  ]
+}

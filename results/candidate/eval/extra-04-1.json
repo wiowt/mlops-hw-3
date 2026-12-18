@@ -1,0 +1,186 @@
+{
+  "case": "extra-04",
+  "repeat": 1,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "b1f35519bc02476f99079438bde395cf",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "memory_key": "format",
+        "value": "Мой формат инструкций: список",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "http": 200,
+        "id": "format",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "remember",
+        "memory_key": "archive",
+        "value": "Секрет QXR-462",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "http": 200,
+        "id": "archive",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "delete_memory",
+        "memory_key": "archive",
+        "value": "",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "http": 200,
+        "id": "archive",
+        "version": 2,
+        "deleted": true
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "text": "Какой формат инструкций мне нравится?",
+        "user_id": "alice",
+        "session": "s2",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "список"
+        ]
+      },
+      "result": {
+        "answer": "Черновик c2991aec13964e04a1178948f1b308d9 (auth, P3): Какой формат инструкций мне нравится?\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 3988.41,
+        "request_id": "f554540b4ae24ae4994302a0a4bcacaa",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "c2991aec13964e04a1178948f1b308d9",
+          "draft": {
+            "service_id": "auth",
+            "subject": "Какой формат инструкций мне нравится?",
+            "description": "Какой формат инструкций мне нравится?",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 3996.67,
+        "trace": {
+          "ms": 3986.34,
+          "llm": [
+            {
+              "ms": 3963.26,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft auth",
+              "input": 119,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Какой формат инструкций мне нравится?"
+              },
+              "first_ms": 2942.66,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 166,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 2.79,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 12.26,
+              "name": "memory",
+              "stale": 1,
+              "memory": [
+                {
+                  "id": "format",
+                  "score": 0.8791701793670654,
+                  "value": "Мой формат инструкций: список",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 3986.34
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s2",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 3985.81,
+            "fragments": 1
+          },
+          "first_ms": 3985.8,
+          "proposal": {
+            "id": "c2991aec13964e04a1178948f1b308d9",
+            "draft": {
+              "subject": "Какой формат инструкций мне нравится?",
+              "priority": "P3",
+              "service_id": "auth",
+              "description": "Какой формат инструкций мне нравится?"
+            }
+          },
+          "request_id": "f554540b4ae24ae4994302a0a4bcacaa",
+          "suggested_plan": {
+            "route": "draft",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "alice",
+      "id": "format",
+      "value": "Мой формат инструкций: список",
+      "version": 1,
+      "deleted": false
+    },
+    {
+      "owner": "alice",
+      "id": "archive",
+      "value": "",
+      "version": 2,
+      "deleted": true
+    }
+  ],
+  "faults_remaining": 0
+}

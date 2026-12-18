@@ -1,0 +1,204 @@
+{
+  "case": "dev-03",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "b1c43fdd09d24d018b9db0c79387298c",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "На Team история файла — 30 дней или 30 версий?",
+        "required_tools": [],
+        "expected_sources": [
+          "version_history"
+        ],
+        "required_facts": [
+          "Количество версий, а не дни",
+          "Team: 30 версий"
+        ]
+      },
+      "result": {
+        "answer": "Для плана Team количество последних версий файла составляет **30 версий**. Срок хранения в корзине (30 дней) относится к удаленным файлам, а не к истории версий.\n\n[source]: version_history@1",
+        "client_first_ms": 45277.04,
+        "request_id": "dd995ca607374c63a2fd1b497895bf91",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 73528.11,
+        "trace": {
+          "ms": 73521.05,
+          "llm": [
+            {
+              "ms": 20354.23,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules upload",
+              "input": 127,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 5,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "На Team история файла — 30 дней или 30 версий?"
+              },
+              "first_ms": 14818.0,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 174,
+              "temperature": 0.0
+            },
+            {
+              "ms": 53011.12,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Для плана Team количество последних версий файла составляет **30 версий**. Срок хранения в корзине (30 дней) относится к удаленным файлам, а не к истории версий.\n\n[source]: version_history@1",
+              "input": 257,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 48,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "На Team история файла — 30 дней или 30 версий?",
+                "documents": [
+                  {
+                    "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                    "source": "version_history@1"
+                  },
+                  {
+                    "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                    "source": "deleted_retention@2"
+                  }
+                ]
+              },
+              "first_ms": 24764.63,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 304,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 8.75,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 7.02,
+              "args": {
+                "query": "На Team история файла — 30 дней или 30 версий?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8898664712905884,
+                  "title": "Версии файлов",
+                  "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "lexical": 0.4117647111415863,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8898664712905884,
+                  "document_id": "version_history"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8523461818695068,
+                  "title": "Восстановление удалённых файлов",
+                  "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "lexical": 0.4117647111415863,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8523461818695068,
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8421093225479126,
+                  "title": "Размер загружаемого файла",
+                  "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "lexical": 0.3333333432674408,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8421093225479126,
+                  "document_id": "upload_limits"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8415683507919312,
+                  "title": "Публичные ссылки",
+                  "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "lexical": 0.2857142984867096,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8415683507919312,
+                  "document_id": "public_links"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 1.32,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 136.48,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 45274.54,
+          "request_id": "dd995ca607374c63a2fd1b497895bf91"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

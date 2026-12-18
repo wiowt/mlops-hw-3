@@ -1,0 +1,46 @@
+{
+  "fresh_database": true,
+  "cached": [
+    "qwen.gguf"
+  ],
+  "downloaded": [
+    "e5.onnx",
+    "tokenizer.json",
+    "cpu.tar.gz"
+  ],
+  "operations": [
+    "seed",
+    "health",
+    "seed"
+  ],
+  "responses": [
+    {
+      "postgres": true,
+      "vector": true,
+      "domain": true,
+      "llm": true,
+      "version": "b7b77bb4b55b97cf",
+      "config": "baseline",
+      "indexed": 22
+    },
+    {
+      "postgres": true,
+      "vector": true,
+      "domain": true,
+      "llm": true,
+      "version": "b7b77bb4b55b97cf",
+      "config": "baseline",
+      "indexed": 22
+    },
+    {
+      "postgres": true,
+      "vector": true,
+      "domain": true,
+      "llm": true,
+      "version": "b7b77bb4b55b97cf",
+      "config": "baseline",
+      "indexed": 22
+    }
+  ],
+  "volume_removed": true
+}

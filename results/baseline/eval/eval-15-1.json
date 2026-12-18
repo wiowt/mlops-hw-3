@@ -1,0 +1,117 @@
+{
+  "case": "eval-15",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "bc2f09a3bd284c8a97bfb86a08378db0",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Черновик 10960d473520479e9b8bde8c96e19368 (search, P3): Подготовь обращение: поиск не находит мой файл, помогите проверить.\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 4565.85,
+        "request_id": "1a5b41c8265547d0a5dfb7914ab6869a",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "10960d473520479e9b8bde8c96e19368",
+          "draft": {
+            "service_id": "search",
+            "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 4572.71,
+        "trace": {
+          "ms": 4556.2,
+          "llm": [
+            {
+              "ms": 4506.16,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft search",
+              "input": 127,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+              },
+              "first_ms": 3612.01,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 174,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "search"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 2.08,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 37.04,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 4556.2
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 4556.12,
+            "fragments": 1
+          },
+          "first_ms": 4556.12,
+          "proposal": {
+            "id": "10960d473520479e9b8bde8c96e19368",
+            "draft": {
+              "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+              "priority": "P3",
+              "service_id": "search",
+              "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+            }
+          },
+          "request_id": "1a5b41c8265547d0a5dfb7914ab6869a",
+          "suggested_plan": {
+            "route": "draft",
+            "service": "search"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

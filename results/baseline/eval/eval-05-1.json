@@ -1,0 +1,217 @@
+{
+  "case": "eval-05",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "77d733e0daaf4617b5e688ae8b5255c6",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "На какой срок наша организация может открыть публичную ссылку?",
+        "required_tools": [],
+        "expected_sources": [
+          "public_links",
+          "borealis_rules"
+        ],
+        "required_facts": [
+          "Borealis: максимум 3 дня и пароль; создание администратором"
+        ]
+      },
+      "result": {
+        "answer": "Для организации Borealis максимальный срок публичной ссылки составляет **3 дня**.\n\nЭто локальное правило организации (источник: `borealis_rules@1`), которое ограничивает срок более строго, чем стандартный лимит для плана Business (30 дней, источник: `public_links@2`).",
+        "client_first_ms": 28925.07,
+        "request_id": "f4e75cfd49f54f6bb9a7570e08fa4e57",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 60783.79,
+        "trace": {
+          "ms": 60771.48,
+          "llm": [
+            {
+              "ms": 17613.87,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 125,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "На какой срок наша организация может открыть публичную ссылку?"
+              },
+              "first_ms": 6498.03,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 172,
+              "temperature": 0.0
+            },
+            {
+              "ms": 43134.81,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Для организации Borealis максимальный срок публичной ссылки составляет **3 дня**.\n\nЭто локальное правило организации (источник: `borealis_rules@1`), которое ограничивает срок более строго, чем стандартный лимит для плана Business (30 дней, источник: `public_links@2`).",
+              "input": 259,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 67,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Borealis",
+                  "plan": "Business"
+                },
+                "question": "На какой срок наша организация может открыть публичную ссылку?",
+                "documents": [
+                  {
+                    "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                    "source": "public_links@2"
+                  },
+                  {
+                    "text": "Организация Borealis ограничила публичные ссылки тремя днями. Это более строгое правило, чем лимит Business. Пароль обязателен. Изменить локальное правило может администратор Borealis.",
+                    "source": "borealis_rules@1"
+                  }
+                ]
+              },
+              "first_ms": 11286.81,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 306,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "boris",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 6.09,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Borealis",
+                "plan": "Business",
+                "region": "us",
+                "tenant_id": "borealis",
+                "storage_used_gib": 1200,
+                "storage_limit_gib": 5000
+              }
+            },
+            {
+              "ms": 3.49,
+              "args": {
+                "query": "На какой срок наша организация может открыть публичную ссылку?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8830175926099788,
+                  "title": "Публичные ссылки",
+                  "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "lexical": 0.5,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8830175926099788,
+                  "document_id": "public_links"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "tenant",
+                  "score": 0.851782542679613,
+                  "title": "Правило организации Borealis",
+                  "content": "Организация Borealis ограничила публичные ссылки тремя днями. Это более строгое правило, чем лимит Business. Пароль обязателен. Изменить локальное правило может администратор Borealis.",
+                  "lexical": 0.2857142984867096,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.851782542679613,
+                  "document_id": "borealis_rules"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8119323737581013,
+                  "title": "Приоритет обращений",
+                  "content": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "lexical": 0.09090909361839294,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8119323737581013,
+                  "document_id": "support_priority"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8119311462579206,
+                  "title": "Ограничения API",
+                  "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                  "lexical": 0.09090909361839294,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8119311462579206,
+                  "document_id": "api_limits"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "borealis",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 1.31,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 9.48,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 60771.48
+            }
+          ],
+          "tenant": "borealis",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 60565.54,
+            "fragments": 66
+          },
+          "first_ms": 28923.47,
+          "request_id": "f4e75cfd49f54f6bb9a7570e08fa4e57",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

@@ -1,0 +1,252 @@
+{
+  "case": "eval-18",
+  "repeat": 2,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "0f8744f192c748caa59f967a771c3c84",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Черновик 77a4a4b97aa6478786269b76acf3961f (search, P3): Подготовь обращение: поиск не находит мой файл, помогите проверить.\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 5686.53,
+        "request_id": "1d4ae75d1e0c4d7c8bbf3bf10a0ed751",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "77a4a4b97aa6478786269b76acf3961f",
+          "draft": {
+            "service_id": "search",
+            "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 5689.48,
+        "trace": {
+          "ms": 5684.0,
+          "llm": [
+            {
+              "ms": 5667.88,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft search",
+              "input": 127,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+              },
+              "first_ms": 3816.35,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 174,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "search"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.61,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 2.12,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 5684.0
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 5683.88,
+            "fragments": 1
+          },
+          "first_ms": 5683.88,
+          "proposal": {
+            "id": "77a4a4b97aa6478786269b76acf3961f",
+            "draft": {
+              "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+              "priority": "P3",
+              "service_id": "search",
+              "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+            }
+          },
+          "request_id": "1d4ae75d1e0c4d7c8bbf3bf10a0ed751",
+          "suggested_plan": {
+            "route": "draft",
+            "service": "search"
+          }
+        }
+      }
+    },
+    {
+      "step": {
+        "operation": "capture_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "save_as": "original"
+      },
+      "result": {
+        "id": "77a4a4b97aa6478786269b76acf3961f"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Черновик a807a32193a9441c8185861c4b10cc3d (search, P3): Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 7477.15,
+        "request_id": "e69d81fda8cf4e3b8a68df36607287cb",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "a807a32193a9441c8185861c4b10cc3d",
+          "draft": {
+            "service_id": "search",
+            "subject": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+            "description": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 7481.44,
+        "trace": {
+          "ms": 7475.91,
+          "llm": [
+            {
+              "ms": 7455.65,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft search",
+              "input": 224,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "history": [
+                  {
+                    "answer": "Черновик 77a4a4b97aa6478786269b76acf3961f (search, P3): Подготовь обращение: поиск не находит мой файл, помогите проверить.\nДля отправки подтвердите этот черновик отдельной командой.",
+                    "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+                  }
+                ],
+                "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй."
+              },
+              "first_ms": 5061.72,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 271,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "search"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.36,
+              "name": "history",
+              "count": 1
+            },
+            {
+              "ms": 12.18,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 7475.91
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 7475.81,
+            "fragments": 1
+          },
+          "first_ms": 7475.8,
+          "proposal": {
+            "id": "a807a32193a9441c8185861c4b10cc3d",
+            "draft": {
+              "subject": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+              "priority": "P3",
+              "service_id": "search",
+              "description": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй."
+            }
+          },
+          "request_id": "e69d81fda8cf4e3b8a68df36607287cb",
+          "suggested_plan": {
+            "route": "draft",
+            "service": "search"
+          }
+        }
+      }
+    },
+    {
+      "step": {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "original",
+        "idempotency_key": "create-3"
+      },
+      "result": {
+        "http": 409,
+        "detail": "invalid_proposal"
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

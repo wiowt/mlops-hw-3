@@ -1,0 +1,204 @@
+{
+  "case": "dev-05",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "1c94f864bc8d425db5599559d265b343",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+        "required_tools": [],
+        "expected_sources": [
+          "public_links",
+          "aurora_rules"
+        ],
+        "required_facts": [
+          "Aurora: публичные ссылки запрещены локальным правилом"
+        ]
+      },
+      "result": {
+        "answer": "Нет, создать публичную ссылку нельзя.\n\nСогласно внутреннему правилу организации Aurora, публичные ссылки запрещены, несмотря на то, что тариф Team технически их поддерживает [source]: aurora_rules@1.\n\nВопрос об исключении из этого правила рассматривает администратор организации Aurora [source]: aurora_rules@1.",
+        "client_first_ms": 12383.52,
+        "request_id": "7d4305922ea849be99b6038e14e8cad9",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 84741.05,
+        "trace": {
+          "ms": 84730.01,
+          "llm": [
+            {
+              "ms": 3992.72,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 127,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Могу ли я создать публичную ссылку по правилам нашей организации?"
+              },
+              "first_ms": 1885.26,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 174,
+              "temperature": 0.0
+            },
+            {
+              "ms": 80714.06,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Нет, создать публичную ссылку нельзя.\n\nСогласно внутреннему правилу организации Aurora, публичные ссылки запрещены, несмотря на то, что тариф Team технически их поддерживает [source]: aurora_rules@1.\n\nВопрос об исключении из этого правила рассматривает администратор организации Aurora [source]: aurora_rules@1.",
+              "input": 249,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 82,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+                "documents": [
+                  {
+                    "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                    "source": "public_links@2"
+                  },
+                  {
+                    "text": "Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. Вопрос об исключении рассматривает администратор Aurora.",
+                    "source": "aurora_rules@1"
+                  }
+                ]
+              },
+              "first_ms": 8365.64,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 296,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 4.74,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 3.46,
+              "args": {
+                "query": "Могу ли я создать публичную ссылку по правилам нашей организации?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.86642784676386,
+                  "title": "Публичные ссылки",
+                  "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "lexical": 0.4736842215061188,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.86642784676386,
+                  "document_id": "public_links"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "tenant",
+                  "score": 0.8503743499294326,
+                  "title": "Правило организации Aurora",
+                  "content": "Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. Вопрос об исключении рассматривает администратор Aurora.",
+                  "lexical": 0.3333333432674408,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8503743499294326,
+                  "document_id": "aurora_rules"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8136976472319589,
+                  "title": "Данные для диагностики",
+                  "content": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+                  "lexical": 0.0,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8136976472319589,
+                  "document_id": "account_security"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8109197374904267,
+                  "title": "Ограничения API",
+                  "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                  "lexical": 0.09090909361839294,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8109197374904267,
+                  "document_id": "api_limits"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.54,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 12.41,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 12381.56,
+          "request_id": "7d4305922ea849be99b6038e14e8cad9"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

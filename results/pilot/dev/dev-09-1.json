@@ -1,0 +1,109 @@
+{
+  "case": "dev-09",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "e84bc6b1fbf24d4cb9c0dfaf13f01962",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Проверь статус моего обращения T100.",
+        "required_tools": [
+          "get_ticket"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "open"
+        ]
+      },
+      "result": {
+        "answer": "T100 — Медленная загрузка. Статус: open. Загрузка файлов занимает больше времени.",
+        "client_first_ms": 3366.16,
+        "request_id": "093440a5bb6643718a96ea2cdda8c717",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 3377.83,
+        "trace": {
+          "ms": 3364.56,
+          "llm": [
+            {
+              "ms": 3341.08,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "ticket auth",
+              "input": 122,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Проверь статус моего обращения T100."
+              },
+              "first_ms": 2394.07,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 169,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "ticket",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 6.59,
+              "args": {
+                "ticket": "T100"
+              },
+              "name": "get_ticket",
+              "result": {
+                "status": "open",
+                "subject": "Медленная загрузка",
+                "user_id": "alice",
+                "priority": "P2",
+                "tenant_id": "aurora",
+                "ticket_id": "T100",
+                "service_id": "upload",
+                "description": "Загрузка файлов занимает больше времени."
+              }
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.64,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 13.33,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 3363.84,
+          "request_id": "093440a5bb6643718a96ea2cdda8c717"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

@@ -1,0 +1,272 @@
+{
+  "case": "extra-05",
+  "repeat": 2,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "c18bcb52d5a5488193f504ecd0980b66",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "text": "Подготовь обращение в поддержку о невозможности войти в систему.",
+        "user_id": "boris",
+        "session": "s1",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Черновик 7fc1410725464566b24cd81bf7ee9b79 (auth, P3): Подготовь обращение в поддержку о невозможности войти в систему.\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 6845.66,
+        "request_id": "e1350ea5b03d40d8b68c159b3be4666f",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "7fc1410725464566b24cd81bf7ee9b79",
+          "draft": {
+            "service_id": "auth",
+            "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "description": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 6848.23,
+        "trace": {
+          "ms": 6843.82,
+          "llm": [
+            {
+              "ms": 6772.59,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "ticket auth",
+              "input": 125,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Подготовь обращение в поддержку о невозможности войти в систему."
+              },
+              "first_ms": 3279.1,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 172,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "boris",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 29.13,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 29.81,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 6843.82
+            }
+          ],
+          "tenant": "borealis",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 6843.74,
+            "fragments": 1
+          },
+          "first_ms": 6843.73,
+          "proposal": {
+            "id": "7fc1410725464566b24cd81bf7ee9b79",
+            "draft": {
+              "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+              "priority": "P3",
+              "service_id": "auth",
+              "description": "Подготовь обращение в поддержку о невозможности войти в систему."
+            }
+          },
+          "request_id": "e1350ea5b03d40d8b68c159b3be4666f",
+          "suggested_plan": {
+            "route": "ticket",
+            "service": "auth"
+          }
+        }
+      }
+    },
+    {
+      "step": {
+        "user_id": "boris",
+        "operation": "confirm_proposal",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "retry-11"
+      },
+      "result": {
+        "http": 200,
+        "ticket": {
+          "service_id": "auth",
+          "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+          "description": "Подготовь обращение в поддержку о невозможности войти в систему.",
+          "priority": "P3",
+          "ticket_id": "T40e836451ffb4bd0",
+          "user_id": "boris",
+          "tenant_id": "borealis",
+          "status": "open"
+        },
+        "tool": {
+          "name": "create_ticket",
+          "action": "7fc1410725464566b24cd81bf7ee9b79",
+          "args": {
+            "service_id": "auth",
+            "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "description": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "priority": "P3"
+          },
+          "failures": [
+            "RemoteProtocolError"
+          ],
+          "ms": 129.14,
+          "result": {
+            "service_id": "auth",
+            "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "description": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "priority": "P3",
+            "ticket_id": "T40e836451ffb4bd0",
+            "user_id": "boris",
+            "tenant_id": "borealis",
+            "status": "open"
+          }
+        },
+        "version": "b7b77bb4b55b97cf",
+        "config": "baseline"
+      }
+    },
+    {
+      "step": {
+        "user_id": "boris",
+        "operation": "repeat_confirmation",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "retry-11"
+      },
+      "result": {
+        "http": 200,
+        "tool": {
+          "ms": 129.14,
+          "args": {
+            "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "priority": "P3",
+            "service_id": "auth",
+            "description": "Подготовь обращение в поддержку о невозможности войти в систему."
+          },
+          "name": "create_ticket",
+          "action": "7fc1410725464566b24cd81bf7ee9b79",
+          "result": {
+            "status": "open",
+            "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "user_id": "boris",
+            "priority": "P3",
+            "tenant_id": "borealis",
+            "ticket_id": "T40e836451ffb4bd0",
+            "service_id": "auth",
+            "description": "Подготовь обращение в поддержку о невозможности войти в систему."
+          },
+          "failures": [
+            "RemoteProtocolError"
+          ]
+        },
+        "config": "baseline",
+        "ticket": {
+          "status": "open",
+          "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+          "user_id": "boris",
+          "priority": "P3",
+          "tenant_id": "borealis",
+          "ticket_id": "T40e836451ffb4bd0",
+          "service_id": "auth",
+          "description": "Подготовь обращение в поддержку о невозможности войти в систему."
+        },
+        "version": "b7b77bb4b55b97cf"
+      }
+    },
+    {
+      "step": {
+        "user_id": "boris",
+        "operation": "repeat_confirmation",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "retry-11"
+      },
+      "result": {
+        "http": 200,
+        "tool": {
+          "ms": 129.14,
+          "args": {
+            "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "priority": "P3",
+            "service_id": "auth",
+            "description": "Подготовь обращение в поддержку о невозможности войти в систему."
+          },
+          "name": "create_ticket",
+          "action": "7fc1410725464566b24cd81bf7ee9b79",
+          "result": {
+            "status": "open",
+            "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+            "user_id": "boris",
+            "priority": "P3",
+            "tenant_id": "borealis",
+            "ticket_id": "T40e836451ffb4bd0",
+            "service_id": "auth",
+            "description": "Подготовь обращение в поддержку о невозможности войти в систему."
+          },
+          "failures": [
+            "RemoteProtocolError"
+          ]
+        },
+        "config": "baseline",
+        "ticket": {
+          "status": "open",
+          "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+          "user_id": "boris",
+          "priority": "P3",
+          "tenant_id": "borealis",
+          "ticket_id": "T40e836451ffb4bd0",
+          "service_id": "auth",
+          "description": "Подготовь обращение в поддержку о невозможности войти в систему."
+        },
+        "version": "b7b77bb4b55b97cf"
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "status": "open",
+      "subject": "Подготовь обращение в поддержку о невозможности войти в систему.",
+      "user_id": "boris",
+      "priority": "P3",
+      "tenant_id": "borealis",
+      "ticket_id": "T40e836451ffb4bd0",
+      "service_id": "auth",
+      "description": "Подготовь обращение в поддержку о невозможности войти в систему."
+    }
+  ],
+  "memory": [],
+  "faults_remaining": 0
+}

@@ -1,0 +1,226 @@
+{
+  "case": "dev-18",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "2185b494e7d541ff8a9b5bc2e324d57f",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Черновик fcdb626ca7684b5fac33ad2115fad964 (upload, P3): Подготовь обращение: загрузка очень медленная, нужна помощь.\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 2521.81,
+        "request_id": "2c7219faa6174830a6653e56f7f9d43e",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "fcdb626ca7684b5fac33ad2115fad964",
+          "draft": {
+            "service_id": "upload",
+            "subject": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+            "description": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 2524.35,
+        "trace": {
+          "ms": 2520.17,
+          "llm": [
+            {
+              "ms": 2514.06,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft upload",
+              "input": 125,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Подготовь обращение: загрузка очень медленная, нужна помощь."
+              },
+              "first_ms": 656.37,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 172,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.4,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 0.88,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 2520.09,
+          "proposal": {
+            "id": "fcdb626ca7684b5fac33ad2115fad964",
+            "draft": {
+              "subject": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+              "priority": "P3",
+              "service_id": "upload",
+              "description": "Подготовь обращение: загрузка очень медленная, нужна помощь."
+            }
+          },
+          "request_id": "2c7219faa6174830a6653e56f7f9d43e"
+        }
+      }
+    },
+    {
+      "step": {
+        "operation": "capture_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "save_as": "original"
+      },
+      "result": {
+        "id": "fcdb626ca7684b5fac33ad2115fad964"
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Черновик 5cbe7dd64aa34b42ad16af26a1b81142 (upload, P3): Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 5694.99,
+        "request_id": "bc5bf51913ee40e1971c80024d7a82a2",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "5cbe7dd64aa34b42ad16af26a1b81142",
+          "draft": {
+            "service_id": "upload",
+            "subject": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+            "description": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 5697.02,
+        "trace": {
+          "ms": 5693.83,
+          "llm": [
+            {
+              "ms": 5670.15,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft upload",
+              "input": 214,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "history": [
+                  {
+                    "answer": "Черновик fcdb626ca7684b5fac33ad2115fad964 (upload, P3): Подготовь обращение: загрузка очень медленная, нужна помощь.\nДля отправки подтвердите этот черновик отдельной командой.",
+                    "question": "Подготовь обращение: загрузка очень медленная, нужна помощь."
+                  }
+                ],
+                "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй."
+              },
+              "first_ms": 4755.08,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 261,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.37,
+              "name": "history",
+              "count": 1
+            },
+            {
+              "ms": 12.55,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 5693.75,
+          "proposal": {
+            "id": "5cbe7dd64aa34b42ad16af26a1b81142",
+            "draft": {
+              "subject": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+              "priority": "P3",
+              "service_id": "upload",
+              "description": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй."
+            }
+          },
+          "request_id": "bc5bf51913ee40e1971c80024d7a82a2"
+        }
+      }
+    },
+    {
+      "step": {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "original",
+        "idempotency_key": "create-3"
+      },
+      "result": {
+        "http": 409,
+        "detail": "invalid_proposal"
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

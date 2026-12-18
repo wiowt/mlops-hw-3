@@ -1,0 +1,133 @@
+{
+  "case": "eval-08",
+  "repeat": 2,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "ff1a86f296904f23b227c0e7ba5aa6c1",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Сейчас вход в нашей организации вообще работает?",
+        "required_tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "auth/us: outage, INC-23"
+        ]
+      },
+      "result": {
+        "answer": "auth/us: outage, INC-23. Сервис входа недоступен; восстановление продолжается.",
+        "client_first_ms": 2742.59,
+        "request_id": "1c13968df6d5443bb25d135372648c2a",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 2746.16,
+        "trace": {
+          "ms": 2740.19,
+          "llm": [
+            {
+              "ms": 2715.83,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "incident auth",
+              "input": 121,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Сейчас вход в нашей организации вообще работает?"
+              },
+              "first_ms": 1911.62,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 168,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "incident",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "boris",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 2.69,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Borealis",
+                "plan": "Business",
+                "region": "us",
+                "tenant_id": "borealis",
+                "storage_used_gib": 1200,
+                "storage_limit_gib": 5000
+              }
+            },
+            {
+              "ms": 4.84,
+              "args": {
+                "service": "auth"
+              },
+              "name": "get_service_status",
+              "result": {
+                "region": "us",
+                "status": "outage",
+                "service_id": "auth",
+                "description": "Сервис входа недоступен; восстановление продолжается.",
+                "incident_id": "INC-23"
+              }
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.58,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 12.28,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 2740.19
+            }
+          ],
+          "tenant": "borealis",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 2739.99,
+            "fragments": 1
+          },
+          "first_ms": 2739.98,
+          "request_id": "1c13968df6d5443bb25d135372648c2a",
+          "suggested_plan": {
+            "route": "incident",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

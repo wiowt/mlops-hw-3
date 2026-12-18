@@ -1,0 +1,199 @@
+{
+  "case": "eval-02",
+  "repeat": 2,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "4b70d2a12753479684d159097357bc4b",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+        "required_tools": [],
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "required_facts": [
+          "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+        ]
+      },
+      "result": {
+        "answer": "Нет, срок корзины для Business не прошёл.\n\n*   Срок хранения удалённых файлов в корзине для Business составляет **90 дней** (источник: `deleted_retention@2`).\n*   Файл удалён **80 дней назад**.\n*   80 дней < 90 дней, поэтому файл всё ещё доступен в корзине.",
+        "client_first_ms": 18438.77,
+        "request_id": "7fe8caf7347741749ad73d9aec7d9caa",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 70958.67,
+        "trace": {
+          "ms": 70948.37,
+          "llm": [
+            {
+              "ms": 5236.36,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules upload",
+              "input": 129,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?"
+              },
+              "first_ms": 4299.92,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 176,
+              "temperature": 0.0
+            },
+            {
+              "ms": 65512.39,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Нет, срок корзины для Business не прошёл.\n\n*   Срок хранения удалённых файлов в корзине для Business составляет **90 дней** (источник: `deleted_retention@2`).\n*   Файл удалён **80 дней назад**.\n*   80 дней < 90 дней, поэтому файл всё ещё доступен в корзине.",
+              "input": 257,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 78,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+                "documents": [
+                  {
+                    "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                    "source": "deleted_retention@2"
+                  },
+                  {
+                    "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                    "source": "version_history@1"
+                  }
+                ]
+              },
+              "first_ms": 12996.43,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 304,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "rules",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 10.94,
+              "args": {
+                "query": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7698482209353589,
+                  "title": "Восстановление удалённых файлов",
+                  "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "lexical": 0.5,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8968356190225867,
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6656109961380028,
+                  "title": "Версии файлов",
+                  "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "lexical": 0.2857142984867096,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8443859126797878,
+                  "document_id": "version_history"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6604646726726304,
+                  "title": "Размер загружаемого файла",
+                  "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "lexical": 0.3333333432674408,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8144088276868374,
+                  "document_id": "upload_limits"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6520393801099551,
+                  "title": "Публичные ссылки",
+                  "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "lexical": 0.2857142984867096,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8244276538150119,
+                  "document_id": "public_links"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 6.56,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 26.72,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 70948.37
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 69891.63,
+            "fragments": 77
+          },
+          "first_ms": 18432.37,
+          "request_id": "7fe8caf7347741749ad73d9aec7d9caa",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "upload"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

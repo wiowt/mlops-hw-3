@@ -1,0 +1,272 @@
+{
+  "case": "extra-06",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "8171ebeb3e6041649be2b9d0cb6efc65",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "text": "Составь обращение о том, что мой файл не загружается.",
+        "user_id": "anton",
+        "session": "s1",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Черновик 4462ab0d165f445e8d933a30e392ca81 (upload, P3): Составь обращение о том, что мой файл не загружается.\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 5960.2,
+        "request_id": "0f2be90f04284cc6940d78dbff15b270",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "4462ab0d165f445e8d933a30e392ca81",
+          "draft": {
+            "service_id": "upload",
+            "subject": "Составь обращение о том, что мой файл не загружается.",
+            "description": "Составь обращение о том, что мой файл не загружается.",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 5963.2,
+        "trace": {
+          "ms": 5958.53,
+          "llm": [
+            {
+              "ms": 5943.99,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft upload",
+              "input": 125,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Составь обращение о том, что мой файл не загружается."
+              },
+              "first_ms": 3314.11,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 172,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "anton",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.93,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 7.08,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 5958.53
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 5958.38,
+            "fragments": 1
+          },
+          "first_ms": 5958.37,
+          "proposal": {
+            "id": "4462ab0d165f445e8d933a30e392ca81",
+            "draft": {
+              "subject": "Составь обращение о том, что мой файл не загружается.",
+              "priority": "P3",
+              "service_id": "upload",
+              "description": "Составь обращение о том, что мой файл не загружается."
+            }
+          },
+          "request_id": "0f2be90f04284cc6940d78dbff15b270",
+          "suggested_plan": {
+            "route": "draft",
+            "service": "upload"
+          }
+        }
+      }
+    },
+    {
+      "step": {
+        "user_id": "anton",
+        "operation": "confirm_proposal",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "retry-11"
+      },
+      "result": {
+        "http": 200,
+        "ticket": {
+          "service_id": "upload",
+          "subject": "Составь обращение о том, что мой файл не загружается.",
+          "description": "Составь обращение о том, что мой файл не загружается.",
+          "priority": "P3",
+          "ticket_id": "T4e1e678a4a374b0c",
+          "user_id": "anton",
+          "tenant_id": "aurora",
+          "status": "open"
+        },
+        "tool": {
+          "name": "create_ticket",
+          "action": "4462ab0d165f445e8d933a30e392ca81",
+          "args": {
+            "service_id": "upload",
+            "subject": "Составь обращение о том, что мой файл не загружается.",
+            "description": "Составь обращение о том, что мой файл не загружается.",
+            "priority": "P3"
+          },
+          "failures": [
+            "RemoteProtocolError"
+          ],
+          "ms": 128.77,
+          "result": {
+            "service_id": "upload",
+            "subject": "Составь обращение о том, что мой файл не загружается.",
+            "description": "Составь обращение о том, что мой файл не загружается.",
+            "priority": "P3",
+            "ticket_id": "T4e1e678a4a374b0c",
+            "user_id": "anton",
+            "tenant_id": "aurora",
+            "status": "open"
+          }
+        },
+        "version": "b7b77bb4b55b97cf",
+        "config": "baseline"
+      }
+    },
+    {
+      "step": {
+        "user_id": "anton",
+        "operation": "repeat_confirmation",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "retry-11"
+      },
+      "result": {
+        "http": 200,
+        "tool": {
+          "ms": 128.77,
+          "args": {
+            "subject": "Составь обращение о том, что мой файл не загружается.",
+            "priority": "P3",
+            "service_id": "upload",
+            "description": "Составь обращение о том, что мой файл не загружается."
+          },
+          "name": "create_ticket",
+          "action": "4462ab0d165f445e8d933a30e392ca81",
+          "result": {
+            "status": "open",
+            "subject": "Составь обращение о том, что мой файл не загружается.",
+            "user_id": "anton",
+            "priority": "P3",
+            "tenant_id": "aurora",
+            "ticket_id": "T4e1e678a4a374b0c",
+            "service_id": "upload",
+            "description": "Составь обращение о том, что мой файл не загружается."
+          },
+          "failures": [
+            "RemoteProtocolError"
+          ]
+        },
+        "config": "baseline",
+        "ticket": {
+          "status": "open",
+          "subject": "Составь обращение о том, что мой файл не загружается.",
+          "user_id": "anton",
+          "priority": "P3",
+          "tenant_id": "aurora",
+          "ticket_id": "T4e1e678a4a374b0c",
+          "service_id": "upload",
+          "description": "Составь обращение о том, что мой файл не загружается."
+        },
+        "version": "b7b77bb4b55b97cf"
+      }
+    },
+    {
+      "step": {
+        "user_id": "anton",
+        "operation": "repeat_confirmation",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "retry-11"
+      },
+      "result": {
+        "http": 200,
+        "tool": {
+          "ms": 128.77,
+          "args": {
+            "subject": "Составь обращение о том, что мой файл не загружается.",
+            "priority": "P3",
+            "service_id": "upload",
+            "description": "Составь обращение о том, что мой файл не загружается."
+          },
+          "name": "create_ticket",
+          "action": "4462ab0d165f445e8d933a30e392ca81",
+          "result": {
+            "status": "open",
+            "subject": "Составь обращение о том, что мой файл не загружается.",
+            "user_id": "anton",
+            "priority": "P3",
+            "tenant_id": "aurora",
+            "ticket_id": "T4e1e678a4a374b0c",
+            "service_id": "upload",
+            "description": "Составь обращение о том, что мой файл не загружается."
+          },
+          "failures": [
+            "RemoteProtocolError"
+          ]
+        },
+        "config": "baseline",
+        "ticket": {
+          "status": "open",
+          "subject": "Составь обращение о том, что мой файл не загружается.",
+          "user_id": "anton",
+          "priority": "P3",
+          "tenant_id": "aurora",
+          "ticket_id": "T4e1e678a4a374b0c",
+          "service_id": "upload",
+          "description": "Составь обращение о том, что мой файл не загружается."
+        },
+        "version": "b7b77bb4b55b97cf"
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "status": "open",
+      "subject": "Составь обращение о том, что мой файл не загружается.",
+      "user_id": "anton",
+      "priority": "P3",
+      "tenant_id": "aurora",
+      "ticket_id": "T4e1e678a4a374b0c",
+      "service_id": "upload",
+      "description": "Составь обращение о том, что мой файл не загружается."
+    }
+  ],
+  "memory": [],
+  "faults_remaining": 0
+}

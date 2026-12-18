@@ -1,0 +1,200 @@
+{
+  "case": "eval-03",
+  "repeat": 1,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "d0a981828e624d3a9d81daddc2bebee3",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Business сохраняет сто дней истории файла?",
+        "required_tools": [],
+        "expected_sources": [
+          "version_history"
+        ],
+        "required_facts": [
+          "Количество версий, а не дни",
+          "Business: 100 версий"
+        ]
+      },
+      "result": {
+        "answer": "Нет, Business сохраняет 90 дней истории файла.",
+        "client_first_ms": 13833.09,
+        "request_id": "dafb7b8fac7c4974be622b8b885cdab2",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 30158.54,
+        "trace": {
+          "ms": 30152.5,
+          "llm": [
+            {
+              "ms": 4680.47,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules upload",
+              "input": 118,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Business сохраняет сто дней истории файла?"
+              },
+              "first_ms": 3225.21,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 165,
+              "temperature": 0.0
+            },
+            {
+              "ms": 25353.58,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Нет, Business сохраняет 90 дней истории файла.",
+              "input": 284,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 12,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Business сохраняет сто дней истории файла?",
+                "documents": [
+                  {
+                    "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                    "source": "deleted_retention@2"
+                  },
+                  {
+                    "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                    "source": "upload_limits@2"
+                  }
+                ]
+              },
+              "first_ms": 9031.69,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 331,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "rules",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 3.55,
+              "args": {
+                "query": "Business сохраняет сто дней истории файла?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7076048819783269,
+                  "title": "Восстановление удалённых файлов",
+                  "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "lexical": 0.375,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8641248264387161,
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6763715725961279,
+                  "title": "Размер загружаемого файла",
+                  "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "lexical": 0.3333333432674408,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8378013275743337,
+                  "document_id": "upload_limits"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.660418140087843,
+                  "title": "Версии файлов",
+                  "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "lexical": 0.23076923191547394,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8626058615807227,
+                  "document_id": "version_history"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.635769763107516,
+                  "title": "Публичные ссылки",
+                  "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "lexical": 0.23076923191547394,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8263582483743592,
+                  "document_id": "public_links"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 0.68,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 109.52,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 30152.5
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 29931.29,
+            "fragments": 11
+          },
+          "first_ms": 13830.6,
+          "request_id": "dafb7b8fac7c4974be622b8b885cdab2",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "upload"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

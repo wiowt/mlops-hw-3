@@ -1,0 +1,87 @@
+{
+  "version": "b7b77bb4b55b97cf",
+  "comparison": {
+    "no_violations": true,
+    "recall_improves": false,
+    "quality": false,
+    "latency": true,
+    "tokens": true,
+    "usage_complete": true
+  },
+  "selected": "baseline",
+  "load": [
+    {
+      "concurrency": 1,
+      "requests": 30,
+      "successful": 30,
+      "first_ms": {
+        "p50": 1417.22,
+        "p95": 1741.81
+      },
+      "total_ms": {
+        "p50": 1422.64,
+        "p95": 1748.48
+      },
+      "duration_s": 41.74906771199312,
+      "rps": 0.7185789202996261,
+      "success_rate": 1.0,
+      "warmup": "done",
+      "errors": 0,
+      "tokens": 3735,
+      "max_tokens": 127,
+      "missing_usage": 0,
+      "mean_characters": 84.7
+    },
+    {
+      "concurrency": 4,
+      "requests": 30,
+      "successful": 30,
+      "first_ms": {
+        "p50": 5048.0,
+        "p95": 6520.25
+      },
+      "total_ms": {
+        "p50": 5053.09,
+        "p95": 6527.61
+      },
+      "duration_s": 38.31566968897823,
+      "rps": 0.7829694807247414,
+      "success_rate": 1.0,
+      "warmup": "done",
+      "errors": 0,
+      "tokens": 3735,
+      "max_tokens": 127,
+      "missing_usage": 0,
+      "mean_characters": 84.7
+    },
+    {
+      "concurrency": 8,
+      "requests": 30,
+      "successful": 30,
+      "first_ms": {
+        "p50": 5504.11,
+        "p95": 18483.0
+      },
+      "total_ms": {
+        "p50": 5509.84,
+        "p95": 18490.12
+      },
+      "duration_s": 31.50440694601275,
+      "rps": 0.9522477300210487,
+      "success_rate": 1.0,
+      "warmup": "done",
+      "errors": 0,
+      "tokens": 3735,
+      "max_tokens": 127,
+      "missing_usage": 0,
+      "mean_characters": 84.7
+    }
+  ],
+  "limits": {
+    "safety": true,
+    "success_at_one": true,
+    "p95_at_one": true,
+    "budget": true
+  },
+  "demo_allowed_after_tests": true
+}

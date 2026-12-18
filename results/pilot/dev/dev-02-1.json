@@ -1,0 +1,203 @@
+{
+  "case": "dev-02",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "f319e1062c27430899b73fe5caae363b",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Сколько дней хранится корзина на Team?",
+        "required_tools": [],
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "required_facts": [
+          "Team: 30 дней"
+        ]
+      },
+      "result": {
+        "answer": "Корзина на плане Team хранится **30 дней**.\n\n[source]: deleted_retention@2",
+        "client_first_ms": 45268.16,
+        "request_id": "0da9ae5fb5ef486080630e58d1b52b12",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 52023.63,
+        "trace": {
+          "ms": 52011.08,
+          "llm": [
+            {
+              "ms": 20415.9,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 122,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 5,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Сколько дней хранится корзина на Team?"
+              },
+              "first_ms": 14880.22,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 169,
+              "temperature": 0.0
+            },
+            {
+              "ms": 31512.98,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Корзина на плане Team хранится **30 дней**.\n\n[source]: deleted_retention@2",
+              "input": 253,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 23,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "Сколько дней хранится корзина на Team?",
+                "documents": [
+                  {
+                    "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                    "source": "deleted_retention@2"
+                  },
+                  {
+                    "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                    "source": "public_links@2"
+                  }
+                ]
+              },
+              "first_ms": 24767.19,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 300,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 8.68,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 5.03,
+              "args": {
+                "query": "Сколько дней хранится корзина на Team?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8839919830558299,
+                  "title": "Восстановление удалённых файлов",
+                  "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "lexical": 0.4117647111415863,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8839919830558299,
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.843028868527081,
+                  "title": "Публичные ссылки",
+                  "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "lexical": 0.23076923191547394,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.843028868527081,
+                  "document_id": "public_links"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.824365044366272,
+                  "title": "Версии файлов",
+                  "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "lexical": 0.09090909361839294,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.824365044366272,
+                  "document_id": "version_history"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8232845313335819,
+                  "title": "Размер загружаемого файла",
+                  "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "lexical": 0.09090909361839294,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8232845313335819,
+                  "document_id": "upload_limits"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 2.78,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 62.88,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 45265.29,
+          "request_id": "0da9ae5fb5ef486080630e58d1b52b12"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

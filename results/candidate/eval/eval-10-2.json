@@ -1,0 +1,218 @@
+{
+  "case": "eval-10",
+  "repeat": 2,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "921c5669fb1e4883a3b2f3a52bd7b4ec",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Поддерживает ли наша текущая подписка SAML SSO?",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [
+          "sso"
+        ],
+        "required_facts": [
+          "Team не поддерживает SAML SSO"
+        ]
+      },
+      "result": {
+        "answer": "Нет, текущая подписка Team не поддерживает SAML SSO. Доступна только на тарифе Business.",
+        "client_first_ms": 8254.73,
+        "request_id": "12c3b4ed936948fbbfb0ab6c43a05bd3",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 16185.66,
+        "trace": {
+          "ms": 16179.72,
+          "llm": [
+            {
+              "ms": 3083.05,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 126,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Поддерживает ли наша текущая подписка SAML SSO?"
+              },
+              "first_ms": 1856.6,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 173,
+              "temperature": 0.0
+            },
+            {
+              "ms": 13065.58,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Нет, текущая подписка Team не поддерживает SAML SSO. Доступна только на тарифе Business.",
+              "input": 253,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 23,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "Поддерживает ли наша текущая подписка SAML SSO?",
+                "documents": [
+                  {
+                    "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+                    "source": "sso@1"
+                  },
+                  {
+                    "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+                    "source": "billing@1"
+                  }
+                ]
+              },
+              "first_ms": 5138.3,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 300,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 7.3,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 3.52,
+              "args": {
+                "query": "Поддерживает ли наша текущая подписка SAML SSO?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6407698679658654,
+                  "title": "Единый вход",
+                  "content": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+                  "lexical": 0.1666666716337204,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8638772544751101,
+                  "document_id": "sso"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.5841639420433669,
+                  "title": "Оплата и возвраты",
+                  "content": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+                  "lexical": 0.09090909361839294,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8162838707139429,
+                  "document_id": "billing"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.5799048630130847,
+                  "title": "Проверка аварий",
+                  "content": "Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+                  "lexical": 0.09090909361839294,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8100205191988221,
+                  "document_id": "service_incidents"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.57562593141407,
+                  "title": "Изменение тарифа",
+                  "content": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                  "lexical": 0.09090909361839294,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8037279727296828,
+                  "document_id": "plan_changes"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 1.6,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 15.23,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 16179.72
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 15113.28,
+            "fragments": 22
+          },
+          "first_ms": 8252.44,
+          "request_id": "12c3b4ed936948fbbfb0ab6c43a05bd3",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

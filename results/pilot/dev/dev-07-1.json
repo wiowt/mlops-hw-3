@@ -1,0 +1,203 @@
+{
+  "case": "dev-07",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "752151acfcf44f98ab44718fc6284439",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Какой у моей организации сейчас тариф?",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "Team"
+        ]
+      },
+      "result": {
+        "answer": "Ваш текущий тариф — **Team**.\n\n[source]: plan_changes@1",
+        "client_first_ms": 12301.48,
+        "request_id": "6c7079aad60d44ed915456c487032349",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 28568.66,
+        "trace": {
+          "ms": 28556.18,
+          "llm": [
+            {
+              "ms": 4083.78,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 119,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Какой у моей организации сейчас тариф?"
+              },
+              "first_ms": 2135.17,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 166,
+              "temperature": 0.0
+            },
+            {
+              "ms": 24437.9,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Ваш текущий тариф — **Team**.\n\n[source]: plan_changes@1",
+              "input": 279,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 18,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "Какой у моей организации сейчас тариф?",
+                "documents": [
+                  {
+                    "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                    "source": "plan_changes@1"
+                  },
+                  {
+                    "text": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                    "source": "support_priority@2"
+                  }
+                ]
+              },
+              "first_ms": 8176.1,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 326,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 5.19,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 2.83,
+              "args": {
+                "query": "Какой у моей организации сейчас тариф?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8312247496113345,
+                  "title": "Изменение тарифа",
+                  "content": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                  "lexical": 0.3333333432674408,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8312247496113345,
+                  "document_id": "plan_changes"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8176303614598311,
+                  "title": "Приоритет обращений",
+                  "content": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "lexical": 0.0,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8176303614598311,
+                  "document_id": "support_priority"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8122397419142833,
+                  "title": "Ограничения API",
+                  "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                  "lexical": 0.09090909361839294,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8122397419142833,
+                  "document_id": "api_limits"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.8118265867233334,
+                  "title": "Квота организации",
+                  "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "lexical": 0.09090909361839294,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8118265867233334,
+                  "document_id": "storage_quota"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 1.71,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 21.38,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 12294.37,
+          "request_id": "6c7079aad60d44ed915456c487032349"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

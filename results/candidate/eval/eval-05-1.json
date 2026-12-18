@@ -1,0 +1,217 @@
+{
+  "case": "eval-05",
+  "repeat": 1,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "e8edf60547824d79b3a8c41b4c010f90",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "На какой срок наша организация может открыть публичную ссылку?",
+        "required_tools": [],
+        "expected_sources": [
+          "public_links",
+          "borealis_rules"
+        ],
+        "required_facts": [
+          "Borealis: максимум 3 дня и пароль; создание администратором"
+        ]
+      },
+      "result": {
+        "answer": "Для организации Borealis максимальный срок публичной ссылки составляет **3 дня**.\n\nЭто локальное правило организации (источник: `borealis_rules@1`), которое ограничивает срок более строго, чем стандартный лимит для плана Business (30 дней, источник: `public_links@2`).",
+        "client_first_ms": 21029.47,
+        "request_id": "18ab40ff259b41a4a0f9107fe3d22042",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 68626.13,
+        "trace": {
+          "ms": 68615.69,
+          "llm": [
+            {
+              "ms": 13186.44,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 125,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "На какой срок наша организация может открыть публичную ссылку?"
+              },
+              "first_ms": 6529.05,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 172,
+              "temperature": 0.0
+            },
+            {
+              "ms": 55403.69,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Для организации Borealis максимальный срок публичной ссылки составляет **3 дня**.\n\nЭто локальное правило организации (источник: `borealis_rules@1`), которое ограничивает срок более строго, чем стандартный лимит для плана Business (30 дней, источник: `public_links@2`).",
+              "input": 259,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 67,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Borealis",
+                  "plan": "Business"
+                },
+                "question": "На какой срок наша организация может открыть публичную ссылку?",
+                "documents": [
+                  {
+                    "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                    "source": "public_links@2"
+                  },
+                  {
+                    "text": "Организация Borealis ограничила публичные ссылки тремя днями. Это более строгое правило, чем лимит Business. Пароль обязателен. Изменить локальное правило может администратор Borealis.",
+                    "source": "borealis_rules@1"
+                  }
+                ]
+              },
+              "first_ms": 7816.03,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 306,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "boris",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 5.79,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Borealis",
+                "plan": "Business",
+                "region": "us",
+                "tenant_id": "borealis",
+                "storage_used_gib": 1200,
+                "storage_limit_gib": 5000
+              }
+            },
+            {
+              "ms": 3.74,
+              "args": {
+                "query": "На какой срок наша организация может открыть публичную ссылку?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7604519629747856,
+                  "title": "Публичные ссылки",
+                  "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "lexical": 0.5,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8830175926099788,
+                  "document_id": "public_links"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "tenant",
+                  "score": 0.6706407045378837,
+                  "title": "Правило организации Borealis",
+                  "content": "Организация Borealis ограничила публичные ссылки тремя днями. Это более строгое правило, чем лимит Business. Пароль обязателен. Изменить локальное правило может администратор Borealis.",
+                  "lexical": 0.2857142984867096,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.851782542679613,
+                  "document_id": "borealis_rules"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6101117143789277,
+                  "title": "Роли в приложении",
+                  "content": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+                  "lexical": 0.23076923191547394,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.7886258237734942,
+                  "document_id": "roles"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6049300575256387,
+                  "title": "Доступ внутри организации",
+                  "content": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+                  "lexical": 0.1666666716337204,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8111716508865414,
+                  "document_id": "internal_sharing"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "borealis",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 0.69,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 12.28,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 68615.69
+            }
+          ],
+          "tenant": "borealis",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 67345.49,
+            "fragments": 66
+          },
+          "first_ms": 21028.01,
+          "request_id": "18ab40ff259b41a4a0f9107fe3d22042",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

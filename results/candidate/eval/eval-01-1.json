@@ -1,0 +1,170 @@
+{
+  "case": "eval-01",
+  "repeat": 1,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "bad94ced953241a2ac719551341a1833",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Пройдёт ли один файл 1025 МиБ на Team?",
+        "required_tools": [],
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "required_facts": [
+          "Лимит Team 1024 МиБ",
+          "1025 МиБ превышает лимит"
+        ]
+      },
+      "result": {
+        "answer": "1025 МиБ превышает лимит, загрузить нельзя. Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+        "client_first_ms": 4819.13,
+        "request_id": "72a0d5f0c2ee4481807d4302682ff4a3",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 4828.93,
+        "trace": {
+          "ms": 4817.45,
+          "llm": [
+            {
+              "ms": 4800.92,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules upload",
+              "input": 127,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Пройдёт ли один файл 1025 МиБ на Team?"
+              },
+              "first_ms": 3452.79,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 174,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "rules",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 5.3,
+              "args": {
+                "query": "Пройдёт ли один файл 1025 МиБ на Team?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7371392209994876,
+                  "title": "Размер загружаемого файла",
+                  "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "lexical": 0.4736842215061188,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8611180442904847,
+                  "document_id": "upload_limits"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6487504987390147,
+                  "title": "Версии файлов",
+                  "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "lexical": 0.23076923191547394,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8454475654795044,
+                  "document_id": "version_history"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6302057908880605,
+                  "title": "Восстановление удалённых файлов",
+                  "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "lexical": 0.23076923191547394,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8181759362869248,
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6149489237322442,
+                  "title": "Квота организации",
+                  "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "lexical": 0.1666666716337204,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8259052776609613,
+                  "document_id": "storage_quota"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 0.62,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 6.55,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 4817.45
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 4817.08,
+            "fragments": 1
+          },
+          "first_ms": 4817.08,
+          "request_id": "72a0d5f0c2ee4481807d4302682ff4a3",
+          "calculation": "1025 МиБ превышает лимит, загрузить нельзя. Максимальный размер одного файла на Team — 1024 МиБ включительно [upload_limits@2].",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "upload"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

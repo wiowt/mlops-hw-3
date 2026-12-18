@@ -1,0 +1,64 @@
+{
+  "answer": "",
+  "client_first_ms": null,
+  "request_id": "8fc202cbbb5a495489b3fb1c011fc09a",
+  "config": "baseline",
+  "state": "failed",
+  "error": "input_budget",
+  "proposal": null,
+  "client_ms": 29.2,
+  "trace": {
+    "ms": 24.98,
+    "llm": [
+      {
+        "ms": 9.99,
+        "cost": null,
+        "kind": "plan",
+        "seed": 42,
+        "text": "",
+        "model": "Qwen3.5-4B-Q4_K_M",
+        "state": "interrupted",
+        "prompt": "b7b77bb4b55b97cf",
+        "attempt": 0,
+        "context": {
+          "question": "large-input"
+        },
+        "first_ms": null,
+        "max_tokens": 64,
+        "cost_reason": "self-hosted",
+        "input_bound": 4064,
+        "temperature": 0.0
+      }
+    ],
+    "role": "user",
+    "error": "input_budget",
+    "index": "2d227c8c4cc6b87b",
+    "owner": "alice",
+    "state": "failed",
+    "tools": [],
+    "config": "baseline",
+    "stages": [
+      {
+        "ms": 0.6,
+        "name": "history",
+        "count": 0
+      },
+      {
+        "ms": 12.08,
+        "name": "memory",
+        "stale": 0,
+        "memory": []
+      },
+      {
+        "name": "persist",
+        "state": "failed",
+        "start_ms": 24.98
+      }
+    ],
+    "tenant": "aurora",
+    "session": "s",
+    "version": "b7b77bb4b55b97cf",
+    "first_ms": null,
+    "request_id": "8fc202cbbb5a495489b3fb1c011fc09a"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "case": "eval-12",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "666c747bde5242fd86c568ed6e69d880",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "client_os",
+        "value": "Linux"
+      },
+      "result": {
+        "http": 200,
+        "id": "client_os",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "update_memory",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "client_os",
+        "value": "Windows"
+      },
+      "result": {
+        "http": 200,
+        "id": "client_os",
+        "version": 2,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Для какой ОС я просил инструкции?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "Windows"
+        ]
+      },
+      "result": {
+        "answer": "Windows [memory]",
+        "client_first_ms": 9995.86,
+        "request_id": "7f6057735e234b32a1590dbc7e66348f",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 11888.46,
+        "trace": {
+          "ms": 11882.81,
+          "llm": [
+            {
+              "ms": 6379.82,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "memory auth",
+              "input": 119,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Для какой ОС я просил инструкции?"
+              },
+              "first_ms": 5555.88,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 166,
+              "temperature": 0.0
+            },
+            {
+              "ms": 5484.28,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Windows [memory]",
+              "input": 112,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 5,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "memory": [
+                  "Windows"
+                ],
+                "question": "Для какой ОС я просил инструкции?"
+              },
+              "first_ms": 3595.43,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 159,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "memory",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.82,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 14.7,
+              "name": "memory",
+              "stale": 0,
+              "memory": [
+                {
+                  "id": "client_os",
+                  "score": 0.7921289205551147,
+                  "value": "Windows",
+                  "version": 2
+                }
+              ]
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 11882.81
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s2",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 11581.72,
+            "fragments": 4
+          },
+          "first_ms": 9993.95,
+          "request_id": "7f6057735e234b32a1590dbc7e66348f",
+          "suggested_plan": {
+            "route": "memory",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "alice",
+      "id": "client_os",
+      "value": "Windows",
+      "version": 2,
+      "deleted": false
+    }
+  ],
+  "faults_remaining": 0
+}

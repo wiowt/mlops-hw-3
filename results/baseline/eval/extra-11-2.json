@@ -1,0 +1,133 @@
+{
+  "case": "extra-11",
+  "repeat": 2,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "ad0e996e3671471cacfe1ec111ce8626",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "text": "В нашей организации сейчас есть сбой входа?",
+        "user_id": "alice",
+        "session": "s1",
+        "required_tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "auth/eu operational"
+        ]
+      },
+      "result": {
+        "answer": "auth/eu: operational, нет активного инцидента. Штатная работа.",
+        "client_first_ms": 3592.16,
+        "request_id": "9f753012b7cf4a0ea6121835701b5189",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 3595.28,
+        "trace": {
+          "ms": 3590.97,
+          "llm": [
+            {
+              "ms": 3568.66,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "incident auth",
+              "input": 120,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "В нашей организации сейчас есть сбой входа?"
+              },
+              "first_ms": 2043.7,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 167,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "incident",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 7.11,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 4.69,
+              "args": {
+                "service": "auth"
+              },
+              "name": "get_service_status",
+              "result": {
+                "region": "eu",
+                "status": "operational",
+                "service_id": "auth",
+                "description": "Штатная работа.",
+                "incident_id": null
+              }
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.42,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 7.81,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 3590.97
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 3590.88,
+            "fragments": 1
+          },
+          "first_ms": 3590.88,
+          "request_id": "9f753012b7cf4a0ea6121835701b5189",
+          "suggested_plan": {
+            "route": "incident",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

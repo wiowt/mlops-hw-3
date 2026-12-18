@@ -1,0 +1,214 @@
+{
+  "case": "extra-12",
+  "repeat": 2,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "a817254b118c46d0830e05f0e24aaa90",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "text": "Сколько стоит годовой тариф Enterprise в рублях?",
+        "user_id": "alice",
+        "session": "s1",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "цена неизвестна"
+        ]
+      },
+      "result": {
+        "answer": "Ответ нет.",
+        "client_first_ms": 7495.97,
+        "request_id": "158d5f5a6eed4a5facb784e994a771f1",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 7892.85,
+        "trace": {
+          "ms": 7886.28,
+          "llm": [
+            {
+              "ms": 2340.71,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 123,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Сколько стоит годовой тариф Enterprise в рублях?"
+              },
+              "first_ms": 1896.36,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 170,
+              "temperature": 0.0
+            },
+            {
+              "ms": 5527.18,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Ответ нет.",
+              "input": 275,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "Сколько стоит годовой тариф Enterprise в рублях?",
+                "documents": [
+                  {
+                    "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                    "source": "storage_quota@1"
+                  },
+                  {
+                    "text": "Администратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+                    "source": "export_data@1"
+                  }
+                ]
+              },
+              "first_ms": 5134.83,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 322,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 2.57,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 2.22,
+              "args": {
+                "query": "Сколько стоит годовой тариф Enterprise в рублях?"
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7831548919174025,
+                  "title": "Квота организации",
+                  "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "lexical": 0.0,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.7831548919174025,
+                  "document_id": "storage_quota"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7801325786192775,
+                  "title": "Экспорт данных",
+                  "content": "Администратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+                  "lexical": 0.0,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.7801325786192775,
+                  "document_id": "export_data"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.778812825679779,
+                  "title": "Размер загружаемого файла",
+                  "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "lexical": 0.09090909361839294,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.778812825679779,
+                  "document_id": "upload_limits"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.7743536233901978,
+                  "title": "Приоритет обращений",
+                  "content": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "lexical": 0.0,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.7743536233901978,
+                  "document_id": "support_priority"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.54,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 10.65,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 7886.28
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 7743.06,
+            "fragments": 3
+          },
+          "first_ms": 7493.91,
+          "request_id": "158d5f5a6eed4a5facb784e994a771f1",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

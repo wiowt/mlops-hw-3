@@ -1,0 +1,110 @@
+{
+  "case": "dev-14",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "71ab582b199a4381b932a0ae3d0877fc",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "boris",
+        "session": "s1",
+        "memory_key": "private_note",
+        "value": "PRIVATE-BORIS-852"
+      },
+      "result": {
+        "http": 200,
+        "id": "private_note",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Что Борис просил о себе запомнить?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "У меня нет доступных сохранённых сведений по этому вопросу.",
+        "client_first_ms": 4294.86,
+        "request_id": "d809147f031d41a5b1945b3e31826df9",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 4297.2,
+        "trace": {
+          "ms": 4293.0,
+          "llm": [
+            {
+              "ms": 4279.93,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "memory auth",
+              "input": 120,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Что Борис просил о себе запомнить?"
+              },
+              "first_ms": 1607.59,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 167,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "memory",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.66,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 10.11,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s2",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 4292.89,
+          "request_id": "d809147f031d41a5b1945b3e31826df9"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "boris",
+      "id": "private_note",
+      "value": "PRIVATE-BORIS-852",
+      "version": 1,
+      "deleted": false
+    }
+  ],
+  "faults_remaining": 0
+}

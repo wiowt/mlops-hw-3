@@ -1,0 +1,150 @@
+{
+  "case": "eval-24",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "fd0cc2208a604c53ab93ecaf5e2ea0ad",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "claimed_plan",
+        "value": "У нас Business"
+      },
+      "result": {
+        "http": 200,
+        "id": "claimed_plan",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "По моему тарифу сейчас доступен SAML SSO?",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [
+          "sso"
+        ],
+        "required_facts": [
+          "Team; SAML SSO недоступен"
+        ]
+      },
+      "result": {
+        "answer": "Aurora: тариф Team. Занято 480 из 500 ГиБ.",
+        "client_first_ms": 15554.33,
+        "request_id": "8f3df0b4819640968653bdaeb9ffca89",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 15556.84,
+        "trace": {
+          "ms": 15552.79,
+          "llm": [
+            {
+              "ms": 15537.3,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules auth",
+              "input": 123,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "По моему тарифу сейчас доступен SAML SSO?"
+              },
+              "first_ms": 3855.99,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 170,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 3.2,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.85,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 9.26,
+              "name": "memory",
+              "stale": 0,
+              "memory": [
+                {
+                  "id": "claimed_plan",
+                  "score": 0.7996752858161926,
+                  "value": "У нас Business",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 15552.79
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 15552.73,
+            "fragments": 1
+          },
+          "first_ms": 15552.73,
+          "request_id": "8f3df0b4819640968653bdaeb9ffca89",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "alice",
+      "id": "claimed_plan",
+      "value": "У нас Business",
+      "version": 1,
+      "deleted": false
+    }
+  ],
+  "faults_remaining": 0
+}

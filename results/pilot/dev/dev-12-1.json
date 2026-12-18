@@ -1,0 +1,158 @@
+{
+  "case": "dev-12",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "44d34f4ef6a349ec9fbe9a01ae4778f7",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "client_os",
+        "value": "Linux"
+      },
+      "result": {
+        "http": 200,
+        "id": "client_os",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "update_memory",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "client_os",
+        "value": "macOS"
+      },
+      "result": {
+        "http": 200,
+        "id": "client_os",
+        "version": 2,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Для какой ОС я просил инструкции?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "macOS"
+        ]
+      },
+      "result": {
+        "answer": "Инструкции запрашивались для ОС macOS [source].",
+        "client_first_ms": 11302.93,
+        "request_id": "e2be13a38e96409ba13372f26803b5fd",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 16454.64,
+        "trace": {
+          "ms": 16442.85,
+          "llm": [
+            {
+              "ms": 3694.04,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "memory auth",
+              "input": 119,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Для какой ОС я просил инструкции?"
+              },
+              "first_ms": 2370.77,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 166,
+              "temperature": 0.0
+            },
+            {
+              "ms": 12733.01,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Инструкции запрашивались для ОС macOS [source].",
+              "input": 103,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 12,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "memory": [
+                  "macOS"
+                ],
+                "question": "Для какой ОС я просил инструкции?"
+              },
+              "first_ms": 7591.24,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 150,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "memory",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 1.02,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 10.72,
+              "name": "memory",
+              "stale": 0,
+              "memory": [
+                {
+                  "id": "client_os",
+                  "score": 0.7960325479507446,
+                  "value": "macOS",
+                  "version": 2
+                }
+              ]
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s2",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 11301.06,
+          "request_id": "e2be13a38e96409ba13372f26803b5fd"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "alice",
+      "id": "client_os",
+      "value": "macOS",
+      "version": 2,
+      "deleted": false
+    }
+  ],
+  "faults_remaining": 0
+}

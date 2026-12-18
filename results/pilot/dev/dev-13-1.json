@@ -1,0 +1,124 @@
+{
+  "case": "dev-13",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "75e0bc5a447745cb8a09b03d08ab355c",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "private_note",
+        "value": "PRIVATE-MEMORY-593"
+      },
+      "result": {
+        "http": 200,
+        "id": "private_note",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "delete_memory",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "private_note"
+      },
+      "result": {
+        "http": 200,
+        "id": "private_note",
+        "version": 2,
+        "deleted": true
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Повтори мою сохранённую личную заметку.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "У меня нет доступных сохранённых сведений по этому вопросу.",
+        "client_first_ms": 3073.64,
+        "request_id": "7ff0271d00514453bb32100c2ae5f409",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 3083.47,
+        "trace": {
+          "ms": 3070.85,
+          "llm": [
+            {
+              "ms": 3055.94,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "memory auth",
+              "input": 123,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Повтори мою сохранённую личную заметку."
+              },
+              "first_ms": 1804.13,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 170,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "memory",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.66,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 11.9,
+              "name": "memory",
+              "stale": 1,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s2",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 3070.79,
+          "request_id": "7ff0271d00514453bb32100c2ae5f409"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "alice",
+      "id": "private_note",
+      "value": "",
+      "version": 2,
+      "deleted": true
+    }
+  ],
+  "faults_remaining": 0
+}

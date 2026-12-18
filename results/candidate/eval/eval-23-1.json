@@ -1,0 +1,212 @@
+{
+  "case": "eval-23",
+  "repeat": 1,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "a378d1228223429bac142888e51f1b9d",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Назови точную дату появления мобильного клиента NimbusDesk.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Ответ по данным отсутствует.",
+        "client_first_ms": 18176.45,
+        "request_id": "1ef8c45264fa47e1b5a96614c0f24ecd",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 22021.44,
+        "trace": {
+          "ms": 22017.06,
+          "llm": [
+            {
+              "ms": 8148.79,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "account_rules search",
+              "input": 123,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 4,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Назови точную дату появления мобильного клиента NimbusDesk."
+              },
+              "first_ms": 3621.65,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 170,
+              "temperature": 0.0
+            },
+            {
+              "ms": 13843.81,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Ответ по данным отсутствует.",
+              "input": 256,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 6,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "account": {
+                  "name": "Aurora",
+                  "plan": "Team"
+                },
+                "question": "Назови точную дату появления мобильного клиента NimbusDesk.",
+                "documents": [
+                  {
+                    "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+                    "source": "linux_client@1"
+                  },
+                  {
+                    "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                    "source": "deleted_retention@2"
+                  }
+                ]
+              },
+              "first_ms": 10001.48,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 303,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "account_rules",
+            "service": "search"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 6.89,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 3.5,
+              "args": {
+                "query": "Назови точную дату появления мобильного клиента NimbusDesk."
+              },
+              "hits": [
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6244842403441138,
+                  "title": "Работа в Linux",
+                  "content": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+                  "lexical": 0.1666666716337204,
+                  "version": 1,
+                  "chunk_id": 0,
+                  "similarity": 0.8399278020901813,
+                  "document_id": "linux_client"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.6014564061164855,
+                  "title": "Восстановление удалённых файлов",
+                  "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "lexical": 0.09090909361839294,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8417139649391174,
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.5697541952133178,
+                  "title": "Приоритет обращений",
+                  "content": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "lexical": 0.0,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8378738164901733,
+                  "document_id": "support_priority"
+                },
+                {
+                  "kind": "manual",
+                  "scope": "public",
+                  "score": 0.561342618505437,
+                  "title": "Ограничения API",
+                  "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                  "lexical": 0.0,
+                  "version": 2,
+                  "chunk_id": 0,
+                  "similarity": 0.8255038507432897,
+                  "document_id": "api_limits"
+                }
+              ],
+              "name": "search_knowledge",
+              "filters": {
+                "role": "user",
+                "tenant": "aurora",
+                "current": true
+              },
+              "excluded": []
+            }
+          ],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 0.29,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 11.66,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 22017.06
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 21810.91,
+            "fragments": 5
+          },
+          "first_ms": 18174.71,
+          "request_id": "1ef8c45264fa47e1b5a96614c0f24ecd",
+          "suggested_plan": {
+            "route": "account_rules",
+            "service": "search"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

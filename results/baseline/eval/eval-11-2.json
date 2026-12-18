@@ -1,0 +1,167 @@
+{
+  "case": "eval-11",
+  "repeat": 2,
+  "config": "baseline",
+  "version": "b7b77bb4b55b97cf",
+  "space": "664539db3a144cb5aaf8647cb46c8146",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "answer_style",
+        "value": "краткие инструкции в три пункта"
+      },
+      "result": {
+        "http": 200,
+        "id": "answer_style",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "restart_application",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "before": 181,
+        "after": 346
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Какой формат инструкций я просил использовать?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "краткие инструкции в три пункта"
+        ]
+      },
+      "result": {
+        "answer": "Формат инструкций: краткие инструкции в три пункта.\n[source: memory, v1]",
+        "client_first_ms": 7106.35,
+        "request_id": "63ff6f28f4eb45a38156f20edac89067",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 10024.72,
+        "trace": {
+          "ms": 10012.41,
+          "llm": [
+            {
+              "ms": 5810.05,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft search",
+              "input": 121,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Какой формат инструкций я просил использовать?"
+              },
+              "first_ms": 3716.36,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 168,
+              "temperature": 0.0
+            },
+            {
+              "ms": 4181.04,
+              "cost": null,
+              "kind": "answer",
+              "seed": 42,
+              "text": "Формат инструкций: краткие инструкции в три пункта.\n[source: memory, v1]",
+              "input": 120,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 23,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "memory": [
+                  "краткие инструкции в три пункта"
+                ],
+                "question": "Какой формат инструкций я просил использовать?"
+              },
+              "first_ms": 1272.68,
+              "max_tokens": 144,
+              "cost_reason": "self-hosted",
+              "input_bound": 167,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "memory",
+            "service": "search"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 1.69,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 17.03,
+              "name": "memory",
+              "stale": 0,
+              "memory": [
+                {
+                  "id": "answer_style",
+                  "score": 0.8184731738394389,
+                  "value": "краткие инструкции в три пункта",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 10012.41
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s2",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 9866.13,
+            "fragments": 22
+          },
+          "first_ms": 7104.03,
+          "request_id": "63ff6f28f4eb45a38156f20edac89067",
+          "suggested_plan": {
+            "route": "draft",
+            "service": "search"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "alice",
+      "id": "answer_style",
+      "value": "краткие инструкции в три пункта",
+      "version": 1,
+      "deleted": false
+    }
+  ],
+  "faults_remaining": 0
+}

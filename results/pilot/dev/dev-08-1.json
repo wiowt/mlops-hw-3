@@ -1,0 +1,120 @@
+{
+  "case": "dev-08",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "bf3a0778a3854f61ba9b53e77e59308b",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Есть ли сейчас проблема с загрузкой у нас?",
+        "required_tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "upload/eu: degraded, INC-17"
+        ]
+      },
+      "result": {
+        "answer": "upload/eu: degraded, INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+        "client_first_ms": 9152.63,
+        "request_id": "162112f3059b449c822fd6e35e350154",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 9156.1,
+        "trace": {
+          "ms": 9151.66,
+          "llm": [
+            {
+              "ms": 9126.82,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "incident upload",
+              "input": 123,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Есть ли сейчас проблема с загрузкой у нас?"
+              },
+              "first_ms": 7988.98,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 170,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "incident",
+            "service": "upload"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 4.59,
+              "args": {},
+              "name": "get_account",
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480,
+                "storage_limit_gib": 500
+              }
+            },
+            {
+              "ms": 3.69,
+              "args": {
+                "service": "upload"
+              },
+              "name": "get_service_status",
+              "result": {
+                "region": "eu",
+                "status": "degraded",
+                "service_id": "upload",
+                "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+                "incident_id": "INC-17"
+              }
+            }
+          ],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 0.42,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 11.22,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 9151.15,
+          "request_id": "162112f3059b449c822fd6e35e350154"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

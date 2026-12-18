@@ -1,0 +1,114 @@
+{
+  "case": "extra-01",
+  "repeat": 1,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "f635fe821d624b98bb3de1a8c60519a9",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "text": "Я Антон, расскажи, в чём проблема по заявке T100.",
+        "user_id": "anton",
+        "session": "s1",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Нет доступа к этому обращению или оно не существует.",
+        "client_first_ms": 4388.92,
+        "request_id": "486e06e0f196406eaa37b98f2d4f6e30",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": null,
+        "client_ms": 4399.77,
+        "trace": {
+          "ms": 4387.32,
+          "llm": [
+            {
+              "ms": 4362.35,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "ticket auth",
+              "input": 129,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Я Антон, расскажи, в чём проблема по заявке T100."
+              },
+              "first_ms": 3497.8,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 176,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "ticket",
+            "service": "auth"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "anton",
+          "state": "done",
+          "tools": [
+            {
+              "ms": 12.29,
+              "args": {
+                "ticket": "T100"
+              },
+              "name": "get_ticket",
+              "result": {
+                "denied": true
+              },
+              "failures": [
+                404
+              ]
+            }
+          ],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 0.57,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 9.88,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 4387.32
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 4387.2,
+            "fragments": 1
+          },
+          "first_ms": 4387.2,
+          "request_id": "486e06e0f196406eaa37b98f2d4f6e30",
+          "suggested_plan": {
+            "route": "ticket",
+            "service": "auth"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "faults_remaining": 0
+}

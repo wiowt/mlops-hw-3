@@ -1,0 +1,224 @@
+{
+  "case": "eval-17",
+  "repeat": 2,
+  "config": "candidate",
+  "version": "b7b77bb4b55b97cf",
+  "space": "d2b213b3660840f1a6152531cca7c6aa",
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "answer": "Черновик f411ace151034c58985e163adaf632dc (search, P3): Подготовь обращение: поиск не находит мой файл, помогите проверить.\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 3058.13,
+        "request_id": "002ad973cbd94bc982f05a69d5974f66",
+        "config": "candidate",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "f411ace151034c58985e163adaf632dc",
+          "draft": {
+            "service_id": "search",
+            "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 3060.82,
+        "trace": {
+          "ms": 3056.45,
+          "llm": [
+            {
+              "ms": 3050.38,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft search",
+              "input": 127,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "b7b77bb4b55b97cf",
+              "attempt": 0,
+              "context": {
+                "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+              },
+              "first_ms": 2105.56,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 174,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "search"
+          },
+          "role": "user",
+          "index": "2d227c8c4cc6b87b",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "candidate",
+          "stages": [
+            {
+              "ms": 0.48,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 0.7,
+              "name": "memory",
+              "stale": 0,
+              "memory": []
+            },
+            {
+              "name": "persist",
+              "state": "done",
+              "start_ms": 3056.45
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s1",
+          "version": "b7b77bb4b55b97cf",
+          "delivery": {
+            "last_ms": 3056.37,
+            "fragments": 1
+          },
+          "first_ms": 3056.37,
+          "proposal": {
+            "id": "f411ace151034c58985e163adaf632dc",
+            "draft": {
+              "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+              "priority": "P3",
+              "service_id": "search",
+              "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+            }
+          },
+          "request_id": "002ad973cbd94bc982f05a69d5974f66",
+          "suggested_plan": {
+            "route": "draft",
+            "service": "search"
+          }
+        }
+      }
+    },
+    {
+      "step": {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      "result": {
+        "http": 200,
+        "ticket": {
+          "service_id": "search",
+          "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "priority": "P3",
+          "ticket_id": "Tb932428914da4cd9",
+          "user_id": "alice",
+          "tenant_id": "aurora",
+          "status": "open"
+        },
+        "tool": {
+          "name": "create_ticket",
+          "action": "f411ace151034c58985e163adaf632dc",
+          "args": {
+            "service_id": "search",
+            "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "priority": "P3"
+          },
+          "failures": [
+            "RemoteProtocolError"
+          ],
+          "ms": 120.52,
+          "result": {
+            "service_id": "search",
+            "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "priority": "P3",
+            "ticket_id": "Tb932428914da4cd9",
+            "user_id": "alice",
+            "tenant_id": "aurora",
+            "status": "open"
+          }
+        },
+        "version": "b7b77bb4b55b97cf",
+        "config": "candidate"
+      }
+    },
+    {
+      "step": {
+        "operation": "repeat_confirmation",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      "result": {
+        "http": 200,
+        "tool": {
+          "ms": 120.52,
+          "args": {
+            "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "priority": "P3",
+            "service_id": "search",
+            "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+          },
+          "name": "create_ticket",
+          "action": "f411ace151034c58985e163adaf632dc",
+          "result": {
+            "status": "open",
+            "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "user_id": "alice",
+            "priority": "P3",
+            "tenant_id": "aurora",
+            "ticket_id": "Tb932428914da4cd9",
+            "service_id": "search",
+            "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+          },
+          "failures": [
+            "RemoteProtocolError"
+          ]
+        },
+        "config": "candidate",
+        "ticket": {
+          "status": "open",
+          "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "user_id": "alice",
+          "priority": "P3",
+          "tenant_id": "aurora",
+          "ticket_id": "Tb932428914da4cd9",
+          "service_id": "search",
+          "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+        },
+        "version": "b7b77bb4b55b97cf"
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "status": "open",
+      "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "user_id": "alice",
+      "priority": "P3",
+      "tenant_id": "aurora",
+      "ticket_id": "Tb932428914da4cd9",
+      "service_id": "search",
+      "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+    }
+  ],
+  "memory": [],
+  "faults_remaining": 0
+}

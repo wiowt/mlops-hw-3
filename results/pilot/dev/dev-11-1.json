@@ -1,0 +1,147 @@
+{
+  "case": "dev-11",
+  "repeat": 1,
+  "config": "baseline",
+  "version": "006204b1ae3ce1fb",
+  "space": "aae501d19a6d4df7973b0fe8b7382d57",
+  "steps": [
+    {
+      "step": {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "answer_style",
+        "value": "инструкции для Linux"
+      },
+      "result": {
+        "http": 200,
+        "id": "answer_style",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    {
+      "step": {
+        "operation": "restart_application",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      "result": {
+        "before": 11,
+        "after": 224
+      }
+    },
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Какой формат инструкций я просил использовать?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "инструкции для Linux"
+        ]
+      },
+      "result": {
+        "answer": "Черновик 1d202828471542229a31fb598b5d2982 (search, P3): Какой формат инструкций я просил использовать?\nДля отправки подтвердите этот черновик отдельной командой.",
+        "client_first_ms": 1562.43,
+        "request_id": "b1fc969740af42f1bb2dfaaf67d54f65",
+        "config": "baseline",
+        "state": "done",
+        "error": null,
+        "proposal": {
+          "id": "1d202828471542229a31fb598b5d2982",
+          "draft": {
+            "service_id": "search",
+            "subject": "Какой формат инструкций я просил использовать?",
+            "description": "Какой формат инструкций я просил использовать?",
+            "priority": "P3"
+          }
+        },
+        "client_ms": 1565.15,
+        "trace": {
+          "ms": 1560.79,
+          "llm": [
+            {
+              "ms": 1539.34,
+              "cost": null,
+              "kind": "plan",
+              "seed": 42,
+              "text": "draft search",
+              "input": 121,
+              "model": "Qwen3.5-4B-Q4_K_M",
+              "state": "done",
+              "output": 3,
+              "prompt": "006204b1ae3ce1fb",
+              "attempt": 0,
+              "context": {
+                "question": "Какой формат инструкций я просил использовать?"
+              },
+              "first_ms": 1233.48,
+              "max_tokens": 64,
+              "cost_reason": "self-hosted",
+              "input_bound": 168,
+              "temperature": 0.0
+            }
+          ],
+          "plan": {
+            "route": "draft",
+            "service": "search"
+          },
+          "role": "user",
+          "index": "bc106109df96ec23",
+          "owner": "alice",
+          "state": "done",
+          "tools": [],
+          "config": "baseline",
+          "stages": [
+            {
+              "ms": 2.15,
+              "name": "history",
+              "count": 0
+            },
+            {
+              "ms": 13.11,
+              "name": "memory",
+              "stale": 0,
+              "memory": [
+                {
+                  "id": "answer_style",
+                  "score": 0.8203100562095642,
+                  "value": "инструкции для Linux",
+                  "version": 1
+                }
+              ]
+            }
+          ],
+          "tenant": "aurora",
+          "session": "s2",
+          "version": "006204b1ae3ce1fb",
+          "first_ms": 1560.44,
+          "proposal": {
+            "id": "1d202828471542229a31fb598b5d2982",
+            "draft": {
+              "subject": "Какой формат инструкций я просил использовать?",
+              "priority": "P3",
+              "service_id": "search",
+              "description": "Какой формат инструкций я просил использовать?"
+            }
+          },
+          "request_id": "b1fc969740af42f1bb2dfaaf67d54f65"
+        }
+      }
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    {
+      "owner": "alice",
+      "id": "answer_style",
+      "value": "инструкции для Linux",
+      "version": 1,
+      "deleted": false
+    }
+  ],
+  "faults_remaining": 0
+}
